@@ -1,10 +1,5 @@
 #pragma once
 
-/** Constructor declarations and storage recovered from Item::staticCtor.
- * Opaque fields do not supply the still-unreconstructed item behavior.
- * Out-of-line destructor declarations retain original external vtable dependencies
- * for reconstructed constructors while subclass virtual behavior remains missing.
- */
 #include "net/minecraft/world/ArrayWithLength.h"
 #include "net/minecraft/world/eINSTANCEOF.h"
 #include "net/minecraft/world/entity/mob/MinecartType.h"
@@ -17,7 +12,7 @@ class SoundEvent;
 
 class SlabBlockItem : public BlockItem {
 public:
-    SlabBlockItem(Block*, HalfSlabBlock*, HalfSlabBlock*);
+    SlabBlockItem(Block* block, HalfSlabBlock* halfSlab, HalfSlabBlock* fullSlab);
     ~SlabBlockItem() override;
     HalfSlabBlock* m_halfSlab;
     HalfSlabBlock* m_fullSlab;
@@ -25,8 +20,9 @@ public:
 
 class MultiBlockItem : public BlockItem {
 public:
-    MultiBlockItem(Block*, Block*, unsigned int (*)(not_null_ptr<ItemInstance>),
-                   unsigned int (*)(not_null_ptr<ItemInstance>));
+    MultiBlockItem(Block* block, Block* secondaryBlock,
+                   unsigned int (*nameResolver)(not_null_ptr<ItemInstance>),
+                   unsigned int (*descriptionResolver)(not_null_ptr<ItemInstance>));
     ~MultiBlockItem() override;
     Block* m_secondaryBlock;
     unsigned int (*m_nameResolver)(not_null_ptr<ItemInstance>);
@@ -35,34 +31,34 @@ public:
 
 class TintedBlockItem : public BlockItem {
 public:
-    TintedBlockItem(Block*, bool);
+    TintedBlockItem(Block* block, bool stackedByData);
     ~TintedBlockItem() override;
     arrayWithLength<int> m_descriptionIds;
-    TintedBlockItem* setDescriptionIds(arrayWithLength<int>);
+    TintedBlockItem* setDescriptionIds(arrayWithLength<int> ids);
 };
 
 class LeafBlockItem : public BlockItem {
 public:
-    LeafBlockItem(Block*);
+    LeafBlockItem(Block* block);
     ~LeafBlockItem() override;
     Block* m_leavesBlock;
 };
 
 class PistonBlockItem : public BlockItem {
 public:
-    PistonBlockItem(Block*);
+    PistonBlockItem(Block* block);
     ~PistonBlockItem() override;
 };
 
 class SnowItem : public BlockItem {
 public:
-    SnowItem(Block*);
+    SnowItem(Block* block);
     ~SnowItem() override;
 };
 
 class WaterLilyBlockItem : public TintedBlockItem {
 public:
-    WaterLilyBlockItem(Block*);
+    WaterLilyBlockItem(Block* block);
     ~WaterLilyBlockItem() override;
 };
 
@@ -73,7 +69,7 @@ public:
 
 class ShulkerBoxBlockItem : public BlockItem {
 public:
-    ShulkerBoxBlockItem(Block*);
+    ShulkerBoxBlockItem(Block* block);
     ~ShulkerBoxBlockItem() override;
 };
 
@@ -85,13 +81,13 @@ public:
 
 class BowlFoodItem : public FoodItem {
 public:
-    BowlFoodItem(int);
+    BowlFoodItem(int nutrition);
     ~BowlFoodItem() override;
 };
 
 class BlockPlanterItem : public Item {
 public:
-    BlockPlanterItem(Block*);
+    BlockPlanterItem(Block* block);
     ~BlockPlanterItem() override;
     Block* m_block;
 };
@@ -104,7 +100,7 @@ public:
 
 class SeedItem : public Item {
 public:
-    SeedItem(Block*, Block*);
+    SeedItem(Block* crop, Block* farmland);
     ~SeedItem() override;
     Block* m_crop;
     Block* m_farmland;
@@ -112,7 +108,7 @@ public:
 
 class HangingEntityItem : public Item {
 public:
-    HangingEntityItem(eINSTANCEOF);
+    HangingEntityItem(eINSTANCEOF type);
     ~HangingEntityItem() override;
     eINSTANCEOF m_type;
 };
@@ -130,14 +126,14 @@ public:
 
 class DoorItem : public Item {
 public:
-    DoorItem(Block*);
+    DoorItem(Block* block);
     ~DoorItem() override;
     Block* m_block;
 };
 
 class BucketItem : public Item {
 public:
-    BucketItem(Block*);
+    BucketItem(Block* block);
     ~BucketItem() override;
     Block* m_block;
 };
@@ -168,7 +164,7 @@ public:
 
 class BoatItem : public Item {
 public:
-    BoatItem(int);
+    BoatItem(int type);
     ~BoatItem() override;
     int m_type;
 };

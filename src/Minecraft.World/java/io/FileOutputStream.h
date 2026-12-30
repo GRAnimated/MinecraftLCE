@@ -7,12 +7,12 @@ class File;
 
 class FileOutputStream : public OutputStream {
 public:
-    FileOutputStream(const File&);
+    FileOutputStream(const File& file);
 
     ~FileOutputStream() override;
-    void write(unsigned int) override;
-    void write(arrayWithLength<unsigned char>) override;
-    void write(arrayWithLength<unsigned char>, unsigned int, unsigned int) override;
+    void write(unsigned int value) override;
+    void write(arrayWithLength<unsigned char> bytes) override;
+    void write(arrayWithLength<unsigned char> bytes, unsigned int offset, unsigned int length) override;
     void close() override;
     void flush() override;
 

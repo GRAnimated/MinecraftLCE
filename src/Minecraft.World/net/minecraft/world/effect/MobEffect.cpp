@@ -102,7 +102,6 @@ eMinecraftColour MobEffect::getColor() const {
 }
 
 static inline __attribute__((__always_inline__)) int effectAmount(int base, int amplifier) {
-    // ARM64 masks the variable shift count.
     return base << amplifier;
 }
 

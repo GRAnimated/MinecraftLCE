@@ -6,9 +6,9 @@
 class LargeCaveFeature : public LargeFeature {
 public:
     LargeCaveFeature() = default;
-    void addFeature(Level*, int, int, int, int, ChunkPrimer*) override;
-    void addRoom(long long, int, int, ChunkPrimer*, double, double, double);
-    void addTunnel(long long, int, int, ChunkPrimer*, double, double, double, float, float, float, int, int,
-                   double);
-    bool canReplaceBlock(int, int);
+    void addFeature(Level*, int sourceX, int sourceZ, int chunkX, int chunkZ, ChunkPrimer* primer) override;
+    void addRoom(long long seed, int chunkX, int chunkZ, ChunkPrimer* primer, double x, double y, double z);
+    void addTunnel(long long seed, int chunkX, int chunkZ, ChunkPrimer* primer, double x, double y, double z,
+                   float width, float yaw, float pitch, int startStep, int endStep, double verticalScale);
+    bool canReplaceBlock(int id, int above);
 };

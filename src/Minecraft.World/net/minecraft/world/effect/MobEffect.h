@@ -42,7 +42,7 @@ public:
         Unluck = 24
     };
 
-    virtual void applyEffectTick(const std::shared_ptr<LivingEntity>&, int);
+    virtual void applyEffectTick(const std::shared_ptr<LivingEntity>& entity, int amplifier);
     virtual void applyInstantenousEffect(const std::shared_ptr<Entity>& source,
                                          const std::shared_ptr<Entity>& indirectSource,
                                          const std::shared_ptr<LivingEntity>& target, int amplifier,
@@ -53,14 +53,17 @@ public:
     virtual void setBeneficial();
     virtual bool isBeneficial() const;
     virtual eMinecraftColour getColor() const;
-    virtual MobEffect* addAttributeModifier(Attribute*, eMODIFIER_ID, double, int);
+    virtual MobEffect* addAttributeModifier(Attribute* attribute, eMODIFIER_ID id, double amount,
+                                            int operation);
     virtual std::unordered_map<Attribute*, AttributeModifier*>& getAttributeModifiers();
-    virtual void removeAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap*, int);
-    virtual void addAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap*, int);
-    virtual double getAttributeModifierValue(int, AttributeModifier*);
+    virtual void removeAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap* attributes,
+                                          int);
+    virtual void addAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap* attributes,
+                                       int amplifier);
+    virtual double getAttributeModifierValue(int amplifier, AttributeModifier* modifier);
     virtual ~MobEffect();
 
-    static int getId(MobEffect*);
+    static int getId(MobEffect* effect);
     static MobEffect* byId(int id);
     static int GetEffectCount();
     static MappedRegistry<ResourceLocation, MobEffect*>* REGISTRY;

@@ -255,6 +255,6 @@ public:
     static arrayWithLength<unsigned char> param_stayinFrosty();
     static arrayWithLength<unsigned char> param_ironMan();
     static arrayWithLength<unsigned char> param_zombieDoctor();
-    static arrayWithLength<unsigned char> param_itemsUsed(std::shared_ptr<Player>,
-                                                          not_null_ptr<ItemInstance>);
+    static arrayWithLength<unsigned char> param_itemsUsed(std::shared_ptr<Player> player,
+                                                          not_null_ptr<ItemInstance> item);
 };

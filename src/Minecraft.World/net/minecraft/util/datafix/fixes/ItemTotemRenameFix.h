@@ -6,5 +6,5 @@ class ItemTotemRenameFix : public DataFix {
 public:
     ItemTotemRenameFix();
     int getVersion() override;
-    CompoundTag* fix(CompoundTag*) override;
+    CompoundTag* fix(CompoundTag* tag) override;
 };

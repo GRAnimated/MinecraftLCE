@@ -219,20 +219,20 @@ public:
         int m_14;
     };
 
-    struct LegacyBlockData {  // Guessed name
-        LegacyBlockData(int blockId = 0, int blockData = 0) : m_id(blockId), m_data(blockData) {}
+    struct BlockPair {
+        BlockPair(int blockId = 0, int blockData = 0) : m_id(blockId), m_data(blockData) {}
         int m_id = 0;
         int m_data = 0;
     };
 
-    static LegacyBlockData STONE;
-    static LegacyBlockData AIR;
-    static LegacyBlockData BEDROCK;
-    static LegacyBlockData GRAVEL;
-    static LegacyBlockData RED_SANDSTONE;
-    static LegacyBlockData SANDSTONE;
-    static LegacyBlockData ICE;
-    static LegacyBlockData WATER;
+    static BlockPair STONE;
+    static BlockPair AIR;
+    static BlockPair BEDROCK;
+    static BlockPair GRAVEL;
+    static BlockPair RED_SANDSTONE;
+    static BlockPair SANDSTONE;
+    static BlockPair ICE;
+    static BlockPair WATER;
 
     Biome(Biome::EBiomeIDs, Biome::BiomeProperties*);
     static Biome** getBiomes();
@@ -243,22 +243,24 @@ public:
     static BiomeDecorator* createDecorator();
 
     virtual ~Biome();
-    virtual Feature* getTreeFeature(Random&);
+    virtual Feature* getTreeFeature(Random& random);
     virtual Feature* getGrassFeature(Random&);
-    virtual FlowerBlock::Flower* getRandomFlower(Random&, const BlockPos*);
+    virtual FlowerBlock::Flower* getRandomFlower(Random& random, const BlockPos* pos);
     virtual unsigned int getSkyColor(float);
     virtual bool hasSnow();
     virtual bool hasRain();
     virtual bool isHumid();
     virtual float getCreatureProbability();
     virtual float getTemperature(const BlockPos*);
-    virtual void decorate(Level*, Random&, const BlockPos&);
+    virtual void decorate(Level* level, Random& random, const BlockPos& pos);
     virtual unsigned int getGrassColor(const BlockPos*);
     virtual unsigned int getFoliageColor(const BlockPos*);
     virtual void setGrassColor(const BlockPos*, unsigned int);
     virtual void setFoliageColor(const BlockPos*, unsigned int);
-    virtual void buildSurfaceAt(Level*, Random&, ChunkPrimer*, int, int, double);
-    virtual void buildSurfaceAtDefault(Level*, Random&, ChunkPrimer*, int, int, double);
+    virtual void buildSurfaceAt(Level* level, Random& random, ChunkPrimer* primer, int x, int z,
+                                double noise);
+    virtual void buildSurfaceAtDefault(Level*, Random& random, ChunkPrimer* primer, int x, int z,
+                                       double noise);
     virtual int getBaseClass() = 0;
     virtual int getTemperatureCategory();
     virtual bool isAlwaysValidSpawn();
@@ -274,7 +276,7 @@ public:
     eMinecraftColour getPreviewColor();
     Biome* setWaterSkyColor(eMinecraftColour water, eMinecraftColour sky);
 
-    std::vector<Biome::MobSpawnerData*>* getMobs(MobCategory*);
+    std::vector<Biome::MobSpawnerData*>* getMobs(MobCategory* category);
 
     std::wstring getName(bool);
     std::wstring getDescription();
@@ -298,8 +300,8 @@ public:
     bool m_isDry;
     std::wstring m_mutatedBiomeName;
     std::wstring m_biomeName;
-    LegacyBlockData m_grass;
-    LegacyBlockData m_dirt;
+    BlockPair m_grass;
+    BlockPair m_dirt;
     BiomeDecorator* m_biomeDecorator;
     int m_biomeId;
     std::vector<Biome::MobSpawnerData*> m_hostileMobs;

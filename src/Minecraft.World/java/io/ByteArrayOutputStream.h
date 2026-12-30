@@ -12,7 +12,7 @@ public:
     ~ByteArrayOutputStream() override;
     void write(unsigned int) override;
     void write(arrayWithLength<unsigned char>) override;
-    void write(arrayWithLength<unsigned char>, unsigned int, unsigned int) override;
+    void write(arrayWithLength<unsigned char> array, unsigned int start, unsigned int length) override;
     void close() override;
     void flush() override;
     virtual arrayWithLength<uchar> toByteArray();

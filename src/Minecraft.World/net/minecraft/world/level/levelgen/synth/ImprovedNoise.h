@@ -7,18 +7,18 @@ class Random;
 
 class ImprovedNoise : public Synth {
 public:
-    ImprovedNoise(Random*);
+    ImprovedNoise(Random* random);
     virtual ~ImprovedNoise();
-    double getValue(double, double) override;
-    double getValue(double, double, double);
-    void init(Random*);
-    void add(arrayWithLength<double>, double, double, double, int, int, int, double, double, double, double);
-    double grad(int, double, double, double);
-    double grad(int, double, double);
-    static double lerp(double, double, double);
+    double getValue(double x, double y) override;
+    double getValue(double x, double y, double z);
+    void init(Random* random);
+    void add(arrayWithLength<double> noise, double posX, double posY, double posZ, int width, int depth,
+             int length, double scaleX, double scaleY, double scaleZ, double amplitude);
+    double grad(int hash, double x, double y, double z);
+    double grad(int hash, double x, double z);
+    static double lerp(double weight, double a, double b);
 
     int* m_permutations;
-    // The binary leaves these eight bytes untouched; the offsets begin at 0x18.
     char m_padding[8];
     double m_x;
     double m_y;

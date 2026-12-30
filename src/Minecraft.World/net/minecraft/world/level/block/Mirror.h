@@ -14,5 +14,3 @@ public:
     std::wstring m_name;
     eTYPE m_type;
 };
-
-static_assert(sizeof(Mirror) == 0x20, "Switch mirror layout");

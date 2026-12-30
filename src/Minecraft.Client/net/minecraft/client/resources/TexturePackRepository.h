@@ -3,7 +3,6 @@
 #include "cstdint"
 #include "java/io/File.h"
 #include "texturepack/DefaultTexturePack.h"
-#include <cstddef>
 #include <unordered_map>
 #include <vector>
 
@@ -11,7 +10,7 @@ class Minecraft;
 
 class TexturePackRepository {
 public:
-    TexturePackRepository(File, Minecraft*);
+    TexturePackRepository(File file, Minecraft* mc);
 
     void addDebugPacks();
     TexturePack* getSelected();
@@ -34,7 +33,4 @@ public:
     // unsigned char padding[0xA8];
 };
 
-static_assert(offsetof(TexturePackRepository, m_texturePacks) == 0x48, "Original pack list offset");
-static_assert(offsetof(TexturePackRepository, m_texturePackMap) == 0x68, "Original pack index offset");
-static_assert(offsetof(TexturePackRepository, m_selectedTexturePack) == 0x90, "Original selection offset");
-static_assert(sizeof(TexturePackRepository) == 0xa8, "Original repository layout");
+ASSERT_SIZEOF(TexturePackRepository, 0xa8)

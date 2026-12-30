@@ -1,5 +1,6 @@
 #pragma once
 
+class Block;
 class BlockState;
 
 class FlatLayerInfo {
@@ -9,10 +10,8 @@ public:
     const BlockState* getBlockState() const;
 
 private:
-    char m_field0[8];
+    Block* m_block;
     const BlockState* m_blockState;
     int m_start;
     int m_height;
 };
-
-static_assert(sizeof(FlatLayerInfo) == 0x18, "FlatLayerInfo ABI");

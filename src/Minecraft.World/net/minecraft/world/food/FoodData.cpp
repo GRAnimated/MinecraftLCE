@@ -26,7 +26,6 @@ void FoodData::eat(int nutrition, float saturationModifier) {
 }
 
 void FoodData::eat(FoodItem* food, const not_null_ptr<ItemInstance>& item) {
-    // Both temporary owners survive through eat; each virtual receives its own copy.
     eat(food->getNutrition(not_null_ptr<ItemInstance>(item)),
         food->getSaturationModifier(not_null_ptr<ItemInstance>(item)));
 }
@@ -53,7 +52,6 @@ void FoodData::tick(const std::shared_ptr<Player>& player) {
     bool naturalRegeneration = player->m_level->getGameRules()->getBoolean(7);
     bool legacyFoodHealing = player->usesLegacyFoodHealing();
     if (naturalRegeneration && legacyFoodHealing) {
-        // This mode retains the timer when food is absent or health is already full.
         if (m_foodLevel > 0 && player->isHurt()) {
             ++m_tickTimer;
             if (m_tickTimer >= FoodConstants::HealthTickCount()) {

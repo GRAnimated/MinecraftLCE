@@ -11,7 +11,7 @@ public:
     int getBaseClass() override;
     float getCreatureProbability() override;
     Feature* getTreeFeature(Random&) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
     bool m_spikes;

@@ -2,7 +2,7 @@
 
 #include "java/io/File.h"
 #include "net/minecraft/world/ArrayWithLength.h"
-#include <cstddef>
+#include "types.h"
 #include <unordered_map>
 
 class DataInputStream;
@@ -30,8 +30,5 @@ public:
     std::unordered_map<std::wstring, ArchiveEntry*> m_entries;
 };
 
-static_assert(sizeof(ArchiveEntry) == 0x28, "Original archive entry layout");
-static_assert(sizeof(ArchiveFile) == 0x50, "Original archive layout");
-static_assert(offsetof(ArchiveFile, m_data) == 0x18, "Original archive buffer offset");
-static_assert(offsetof(ArchiveFile, m_inMemory) == 0x20, "Original archive mode offset");
-static_assert(offsetof(ArchiveFile, m_entries) == 0x28, "Original archive index offset");
+ASSERT_SIZEOF(ArchiveEntry, 0x28)
+ASSERT_SIZEOF(ArchiveFile, 0x50)

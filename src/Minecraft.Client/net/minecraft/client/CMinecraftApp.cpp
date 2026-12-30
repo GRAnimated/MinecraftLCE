@@ -118,14 +118,11 @@ bool CMinecraftApp::GetGameStarted() {
     return this->m_gameStarted;
 }
 
-/** Custom access to the archive field beyond the partial CMinecraftApp layout. */
-#define MEDIA_ARCHIVE(app) (*reinterpret_cast<ArchiveFile**>(reinterpret_cast<unsigned char*>(app) + 0x210))
-
 void CMinecraftApp::loadMediaArchive() {
     std::wstring path(L"");
     path.assign(L"Common\\Media\\MediaNX.arc");
     if (!path.empty())
-        MEDIA_ARCHIVE(this) = new ArchiveFile(File(path));
+        m_mediaArchive = new ArchiveFile(File(path));
 }
 
 // NON_MATCHING | score: 305 (lower is better)
@@ -138,7 +135,7 @@ bool CMinecraftApp::hasArchiveFile(const std::wstring& name, bool baseOnly) {
                 return true;
         }
     }
-    return MEDIA_ARCHIVE(this)->hasFile(name);
+    return m_mediaArchive->hasFile(name);
 }
 
 // NON_MATCHING | score: 305 (lower is better)
@@ -151,7 +148,5 @@ arrayWithLength<unsigned char> CMinecraftApp::getArchiveFile(const std::wstring&
                 return pack->getArchive()->getFile(name);
         }
     }
-    return MEDIA_ARCHIVE(this)->getFile(name);
+    return m_mediaArchive->getFile(name);
 }
-
-#undef MEDIA_ARCHIVE

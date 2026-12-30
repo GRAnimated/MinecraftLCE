@@ -12,8 +12,8 @@ class Level;
 class EntityIO {
 public:
     struct SpawnEggInfo {
-        SpawnEggInfo(std::uint32_t, const ResourceLocation&, int, int);
-        SpawnEggInfo(const SpawnEggInfo&);
+        SpawnEggInfo(std::uint32_t value, const ResourceLocation& name, int primary, int secondary);
+        SpawnEggInfo(const SpawnEggInfo& other);
         ~SpawnEggInfo();
 
         std::uint32_t hash;
@@ -33,7 +33,8 @@ public:
     static ResourceLocation getKey(eINSTANCEOF);
     static void registerEntity(Entity* (*)(Level*), int, const std::wstring&, eINSTANCEOF,
                                const std::wstring&);
-    static SpawnEggInfo registerEgg(std::uint32_t, const std::wstring, int, int);
+    static SpawnEggInfo registerEgg(std::uint32_t hash, const std::wstring name, int primaryColor,
+                                    int secondaryColor);
 
     static std::unordered_map<ResourceLocation, SpawnEggInfo*> SPAWN_EGGS;
     static ResourceLocation DEFAULT_TYPE;
@@ -41,8 +42,5 @@ public:
 };
 
 #ifdef SAFETY_CHECKS
-static_assert(sizeof(EntityIO::SpawnEggInfo) == 112, "Spawn egg metadata layout");
-static_assert(offsetof(EntityIO::SpawnEggInfo, key) == 8, "Spawn egg resource key");
-static_assert(offsetof(EntityIO::SpawnEggInfo, colors) == 88, "Spawn egg colors");
-static_assert(offsetof(EntityIO::SpawnEggInfo, unknown104) == 104, "Spawn egg tail");
+ASSERT_SIZEOF(EntityIO::SpawnEggInfo, 112)
 #endif

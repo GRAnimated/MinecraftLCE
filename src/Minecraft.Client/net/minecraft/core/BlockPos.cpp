@@ -97,9 +97,6 @@ BlockPos BlockPos::offset(double x, double y, double z) const {
     return BlockPos(getX() + x, getY() + y, getZ() + z);
 }
 
-/** The original static initializers derive 26 X/Z bits from the 30,000,000
- * world border, leaving 12 Y bits. Positions are packed X:Y:Z, high to low.
- */
 // NON_MATCHING | score: 2615 (lower is better)
 long long BlockPos::compressBlockPos() const {
     return (std::uint64_t(getX()) & 0x3ffffffULL) << 38 | (std::uint64_t(getY()) & 0xfffULL) << 26

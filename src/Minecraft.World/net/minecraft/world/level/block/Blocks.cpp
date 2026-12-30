@@ -275,7 +275,6 @@ public:
     static int parseInt(const std::wstring&, int base);
 };
 
-// name guessed
 int Integer::parseInt(const std::wstring& value, int base) {
     return static_cast<int>(std::wcstol(value.c_str(), nullptr, base));
 }

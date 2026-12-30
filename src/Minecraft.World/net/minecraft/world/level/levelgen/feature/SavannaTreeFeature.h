@@ -8,10 +8,10 @@ public:
     static const BlockState* LEAVES;
     SavannaTreeFeature(bool update);
     ~SavannaTreeFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
     static void staticCtor();
-    void placeLogAt(Level*, const BlockPos&);
-    void placeLeafAt(Level*, const BlockPos&);
+    void placeLogAt(Level* level, const BlockPos& pos);
+    void placeLeafAt(Level* level, const BlockPos& pos);
 };
 
 ASSERT_SIZEOF(SavannaTreeFeature, 0x28)

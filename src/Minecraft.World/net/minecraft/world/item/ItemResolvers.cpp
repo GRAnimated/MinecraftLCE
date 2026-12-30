@@ -22,8 +22,6 @@
 #include "net/minecraft/world/level/block/state/BlockState.h"
 #include "net/minecraft/world/level/block/state/BooleanProperty.h"
 
-BooleanProperty* SpongeBlock::WET;  // name guessed
-
 namespace ItemResolvers {
 extern const unsigned int LOG_NAMES[6] = {
     StringIDs::OakWood,    StringIDs::SpruceWood, StringIDs::BirchWood,

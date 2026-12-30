@@ -8,16 +8,14 @@ class Block;
 class BlockState;
 class BlockStateDefinition;
 
-/** Property predicates are borrowed; destroying this object releases only the map storage.
- */
 class BlockStatePredicate : public Predicate<const BlockState*> {
 public:
-    BlockStatePredicate(BlockStateDefinition*);
+    BlockStatePredicate(BlockStateDefinition* definition);
     ~BlockStatePredicate() override;
 
-    static BlockStatePredicate* forBlock(Block*);
-    bool apply(const BlockState*) const override;
-    BlockStatePredicate* where(Property*, const Predicate<Boxed*>*);
+    static BlockStatePredicate* forBlock(Block* block);
+    bool apply(const BlockState* state) const override;
+    BlockStatePredicate* where(Property* property, const Predicate<Boxed*>* predicate);
 
     template <typename T>
     class PredicateConversion : public Predicate<Boxed*> {

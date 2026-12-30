@@ -130,7 +130,6 @@ float OverworldLevelSource::getHeightFalloff(int chunkX, int chunkZ, int* distan
     return result;
 }
 
-// NON_MATCHING | score: 0 (lower is better)
 int OverworldLevelSource::distanceToEdge(float a, int, int x, int z, int size) {
     int halfSize = size / 2;
 
@@ -697,7 +696,6 @@ void OverworldLevelSource::recreateLogicStructuresForChunk(LevelChunk* chunk, in
     }
 }
 
-// NON_MATCHING | score: 0 (lower is better)
 bool OverworldLevelSource::isPosInFeature(Level* level, const std::wstring& featureName,
                                           const BlockPos& pos) {
     if (!m_shouldGenerateStructures) {

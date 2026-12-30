@@ -10,12 +10,12 @@ public:
     ~ForestBiome() override = default;
 
     int getBaseClass() override;
-    Feature* getTreeFeature(Random&) override;
-    FlowerBlock::Flower* getRandomFlower(Random&, const BlockPos*) override;
-    unsigned int getGrassColor(const BlockPos*) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
-    void addMushrooms(Level*, Random&, const BlockPos&);
-    void addDoublePlants(Level*, Random&, const BlockPos&, int);
+    Feature* getTreeFeature(Random& random) override;
+    FlowerBlock::Flower* getRandomFlower(Random& random, const BlockPos* pos) override;
+    unsigned int getGrassColor(const BlockPos* pos) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
+    void addMushrooms(Level* level, Random& random, const BlockPos& pos);
+    void addDoublePlants(Level* level, Random& random, const BlockPos& pos, int count);
 
 private:
     EType m_type;

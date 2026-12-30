@@ -2,5 +2,5 @@
 
 #include <string>
 
-// name guessed: the original helper, which returns an empty string.
+// name guessed
 std::wstring achievementDescription(const std::wstring&, ...);

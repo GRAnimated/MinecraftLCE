@@ -55,7 +55,6 @@ std::wstring CompoundTag::toString() {
 u8 CompoundTag::getId() {
     return TAG_Compound;
 }
-// The original CompoundTag printer is empty (0x71000e6968).
 void CompoundTag::print(const std::wstring&, char*, std::wostream&) {}
 bool CompoundTag::isEmpty() const {
     return m_childTags.empty();
@@ -182,7 +181,6 @@ void CompoundTag::put(const std::wstring& name, Tag* tag) {
     Tag* old = get(name);
     if (old != tag)
         erease_if_exists(m_childTags, name, old);
-    // Retain the original virtual type query before insertion.
     tag->getId();
     m_childTags[name] = tag;
 }

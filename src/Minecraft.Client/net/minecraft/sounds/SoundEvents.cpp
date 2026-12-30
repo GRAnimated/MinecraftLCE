@@ -2,9 +2,7 @@
 
 #include "net/minecraft/sounds/SoundEvent.h"
 
-/** Order, duplicate keys, range overrides and aliases recovered from v1.0.17 ARM64.
- */
-// name guessed: new sound fields are named from their resource keys.
+// name guessed
 
 SoundEvent* SoundEvents::BACK;
 SoundEvent* SoundEvents::CRAFT;  // name guessed

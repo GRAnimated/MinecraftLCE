@@ -7,8 +7,8 @@ class DoublePlantFeature : public Feature {
 public:
     DoublePlantFeature();
     ~DoublePlantFeature() override;
-    void setNextPlantType(DoublePlantBlock::Variant*);
-    bool place(Level*, Random&, const BlockPos&) override;
+    void setNextPlantType(DoublePlantBlock::Variant* type);
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 
 private:
     DoublePlantBlock::Variant* m_type;

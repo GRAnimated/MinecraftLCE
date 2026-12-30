@@ -6,7 +6,7 @@
 class EndGatewayFeature : public Feature {
 public:
     explicit EndGatewayFeature(int portalNumber);
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random&, const BlockPos& pos) override;
 
 private:
     int m_portalNumber;

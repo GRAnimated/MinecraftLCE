@@ -76,7 +76,6 @@ target_include_directories(mcswitch PUBLIC lib/zlib)
 target_include_directories(mcswitch PUBLIC lib)
 
 target_compile_definitions(mcswitch PRIVATE NON_MATCHING)
-target_compile_definitions(mcswitch PRIVATE MATCHING_HACK)
 target_compile_options(mcswitch PRIVATE -fno-exceptions)
 target_compile_options(mcswitch PRIVATE -fno-strict-aliasing)
 target_compile_options(mcswitch PRIVATE -fsigned-char)

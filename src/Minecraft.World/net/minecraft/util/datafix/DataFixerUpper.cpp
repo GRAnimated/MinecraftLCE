@@ -15,7 +15,6 @@ DataFixerUpper::DataFixerUpper(int version) {
 // name guessed
 std::vector<DataWalker*>* DataFixerUpper::getOrCreateWalker(DataFixTypes::EDataFixTypes type) {
     auto* walkers = m_walkers[type];
-    // The original replaces even an existing empty vector without deleting it.
     if (!walkers || walkers->empty()) {
         walkers = new std::vector<DataWalker*>();
         m_walkers[type] = walkers;
@@ -51,7 +50,6 @@ void DataFixerUpper::addFixer(DataFixTypes::EDataFixTypes type, DataFix* fix) {
         int lastVersion = (*(end - 1))->getVersion();
         end = fixes->end();
         if (lastVersion > version) {
-            // The Switch routine appends after this scan rather than inserting in order.
             for (auto it = fixes->begin(); it != end; ++it) {
                 if ((*it)->getVersion() > version) {
                     fixes->push_back(fix);

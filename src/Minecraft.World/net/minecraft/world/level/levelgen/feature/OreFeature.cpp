@@ -18,9 +18,7 @@ OreFeature::OreFeature(const BlockState* state, int size) : Feature(false), m_or
     init(state, size, &predicate);
 }
 
-// name guessed
-OreFeature::OreFeature(const BlockState* state, int size,
-                       const Predicate<const Biome::LegacyBlockData&>* predicate)
+OreFeature::OreFeature(const BlockState* state, int size, const Predicate<const Biome::BlockPair&>* predicate)
     : Feature(false), m_ore(0, 0) {
     init(state, size, predicate);
 }
@@ -28,19 +26,17 @@ OreFeature::OreFeature(const BlockState* state, int size,
 // NON_MATCHING | score: 5 (lower is better)
 OreFeature::NaturalStonePredicate::~NaturalStonePredicate() {}
 
-// name guessed
 void OreFeature::init(const BlockState* state, int size,
-                      const Predicate<const Biome::LegacyBlockData&>* predicate) {
+                      const Predicate<const Biome::BlockPair&>* predicate) {
     int id = Block::getId(state->getBlock());
     int data = state->getBlock()->convertBlockStateToLegacyData(state);
-    m_ore = Biome::LegacyBlockData(id, data);
+    m_ore = Biome::BlockPair(id, data);
     m_size = size;
     m_predicate = predicate;
 }
 
-// name guessed
 // NON_MATCHING | score: 340 (lower is better)
-bool OreFeature::NaturalStonePredicate::apply(const Biome::LegacyBlockData& block) const {
+bool OreFeature::NaturalStonePredicate::apply(const Biome::BlockPair& block) const {
     static int stoneId = Block::getId(Blocks::STONE);
     if (block.m_id == stoneId)
         return StoneBlock::Variant::VARIANTS[block.m_data]->isNatural();
@@ -133,14 +129,13 @@ bool OreFeature::place(Level* level, Random& random, const BlockPos& pos) {
                 for (int iz = minZ; iz <= maxZ; iz++, dz += 256) {
                     if (distanceXY + dz * dz < radiusSquared) {
                         unsigned char mask = 1 << (index & 7);
-                        // The original skips advancing the bit index when it is already visited.
                         if (visited[index >> 3] & mask)
                             continue;
                         visited[index >> 3] |= mask;
                         PIXBeginNamedEvent(0.0f, "Applying");
                         int id = level->getBlockId(ix, iy, iz);
                         if (id != 0) {
-                            Biome::LegacyBlockData block(id, level->getBlockData(ix, iy, iz));
+                            Biome::BlockPair block(id, level->getBlockData(ix, iy, iz));
                             if (m_predicate->apply(block))
                                 level->setBlockAndData(ix, iy, iz, m_ore.m_id, m_ore.m_data, 0x34);
                         }

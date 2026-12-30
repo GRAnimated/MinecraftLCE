@@ -6,7 +6,7 @@ class ResourceLocation;
 
 class RandomizableLockableContainerBlockEntity : public LockableContainerBlockEntity {
 public:
-    void setLootTable(ResourceLocation*, long long seed);
+    void setLootTable(ResourceLocation* table, long long seed);
 
 private:
     char m_unknown50[8];

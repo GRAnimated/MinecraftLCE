@@ -11,9 +11,9 @@ public:
     bool equals(const Property*) const override;
     int hashCode() const override;
     int getValueCount() const override;
-    Boxed* getValueAtIndex(unsigned int) const override;
-    unsigned int getIndexForValue(Boxed*) const override;
-    bool getUnboxedValue(const std::wstring&) const override;
+    Boxed* getValueAtIndex(unsigned int index) const override;
+    unsigned int getIndexForValue(Boxed* value) const override;
+    bool getUnboxedValue(const std::wstring& name) const override;
     std::wstring getName(const bool&) const override;
     ~BooleanProperty();
 

@@ -327,7 +327,6 @@ void BannerPattern::staticCtor() {
     TRIANGLES_TOP = new BannerPattern(38, L"tts", L" # ", L"#*#", L"   ", bannerKeys[38], 51);
 }
 
-// name guessed
 void BannerPattern::init(int id, const std::wstring& name, const unsigned char* key, int description) {
     m_id = id;
     m_shortName = name;
@@ -337,19 +336,16 @@ void BannerPattern::init(int id, const std::wstring& name, const unsigned char* 
     VALUES.push_back(this);
 }
 
-// name guessed
 BannerPattern::BannerPattern(int id, const std::wstring& name, const unsigned char* key, int description) {
     init(id, name, key, description);
 }
 
-// name guessed
 BannerPattern::BannerPattern(int id, const std::wstring& name, ItemInstance* item, const unsigned char* key,
                              int description) {
     init(id, name, key, description);
     m_item = item;
 }
 
-// name guessed
 BannerPattern::BannerPattern(int id, const std::wstring& name, const std::wstring& first,
                              const std::wstring& second, const std::wstring& third, const unsigned char* key,
                              int description) {
@@ -365,7 +361,6 @@ BannerPattern::PatternGrid BannerPattern::getPatternGrid() {
 }
 // name guessed
 BannerPattern::PatternGrid::PatternGrid(std::wstring* rows) : data(rows), length(3) {}
-// name guessed
 bool BannerPattern::hasPattern() {
     return m_item != nullptr || !m_rows[0].empty();
 }

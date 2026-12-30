@@ -7,9 +7,9 @@ class Block;
 
 class BlockBlobFeature : public Feature {
 public:
-    BlockBlobFeature(Block*, int);
+    BlockBlobFeature(Block* block, int radius);
     ~BlockBlobFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 
 private:
     Block* m_block;

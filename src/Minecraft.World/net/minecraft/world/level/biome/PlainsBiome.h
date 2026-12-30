@@ -4,13 +4,13 @@
 
 class PlainsBiome : public Biome {
 public:
-    PlainsBiome(EBiomeIDs id, bool, BiomeProperties* properties);
+    PlainsBiome(EBiomeIDs id, bool sunflowers, BiomeProperties* properties);
     ~PlainsBiome() override = default;
 
     int getBaseClass() override;
-    Feature* getTreeFeature(Random&) override;
-    FlowerBlock::Flower* getRandomFlower(Random&, const BlockPos*) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
+    Feature* getTreeFeature(Random& random) override;
+    FlowerBlock::Flower* getRandomFlower(Random& random, const BlockPos* pos) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
     bool m_sunflowers;

@@ -42,7 +42,6 @@ void ImprovedNoise::init(Random* random) {
     }
 }
 
-// name guessed
 // NON_MATCHING | score: 8895 (lower is better)
 double ImprovedNoise::getValue(double x, double y, double z) {
     x += m_x;
@@ -112,7 +111,6 @@ void ImprovedNoise::add(arrayWithLength<double> noise, double posX, double posY,
     double inverseAmplitude = 1.0 / amplitude;
     int index = 0;
 
-    // The single-layer path samples X/Z and deliberately ignores the Y offset.
     if (depth == 1) {
         for (int ix = 0; ix < width; ix++) {
             double floorX = std::floor(x);
@@ -139,7 +137,6 @@ void ImprovedNoise::add(arrayWithLength<double> noise, double posX, double posY,
         return;
     }
 
-    // The binary caches 64 Y samples for the multi-layer path.
     struct YSample {
         double offset;
         double fade;
@@ -185,7 +182,6 @@ void ImprovedNoise::add(arrayWithLength<double> noise, double posX, double posY,
                     cellY = samples[iy].cell;
                 }
 
-                // Reuse the gradients within each Y lattice cell.
                 if (iy == 0 || cellY != lastCellY) {
                     int a = m_permutations[cellX] + cellY;
                     int aa = m_permutations[a] + cellZ;

@@ -11,10 +11,10 @@ public:
     static std::vector<Stat*>* ALL_STATS;
     static std::unordered_map<int, Stat*>* BY_ID;
 
-    Stat(int, const std::wstring&, Formatter*);
-    Stat(int, const std::wstring&);
+    Stat(int id, const std::wstring& name, Formatter* formatter);
+    Stat(int id, const std::wstring& name);
     virtual ~Stat();
-    virtual Stat* registerStat(bool);
+    virtual Stat* registerStat(bool addToList);
     virtual bool isAchievement();
     virtual bool getFlag1();
     virtual bool getFlag2();
@@ -23,9 +23,9 @@ public:
     void initializeFlags();
     Stat* setFlag();
     void setIndependent();
-    void setFlag2(bool);
-    void setFlag1(bool);
-    void setFlag0(bool);
+    void setFlag2(bool value);
+    void setFlag1(bool value);
+    void setFlag0(bool value);
     bool isFlagClear();
 
 protected:

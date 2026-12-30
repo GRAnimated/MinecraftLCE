@@ -417,13 +417,9 @@ void Entity::markHurt() {
     m_isHurtMarked = true;
 }
 
+// NON_MATCHING | score: 530 (lower is better)
 Vec3* Entity::calculateViewVector(float xRot, float yRot) {
-    const float* degreesToRadiansAddress = &sDegreesToRadians;
-#ifdef MATCHING_HACK
-    // Prevent constant folding of the original global load after TU consolidation.
-    asm("" : "+r"(degreesToRadiansAddress));
-#endif
-    const float degreesToRadians = *degreesToRadiansAddress;
+    const float degreesToRadians = sDegreesToRadians;
     float yCos = Mth::cos(-Mth::PI - degreesToRadians * yRot);
     float ySin = Mth::sin(-Mth::PI - degreesToRadians * yRot);
     float xCos = -Mth::cos(-degreesToRadians * xRot);
@@ -539,6 +535,5 @@ void Entity::onLoadedFromSave() {}
 void Entity::setUsingItemFlag(bool) {}
 void Entity::fjDebugCheckSmallIdLeaks() {}
 
-// name guessed: radians-per-degree constant at 0x7100e093d8.
-
+// name guessed
 const float Entity::sDegreesToRadians = 0.017453292f;

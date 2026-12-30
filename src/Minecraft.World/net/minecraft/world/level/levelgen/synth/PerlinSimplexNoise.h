@@ -8,14 +8,15 @@ class Random;
 
 class PerlinSimplexNoise : public Synth {
 public:
-    PerlinSimplexNoise(Random*, int);
+    PerlinSimplexNoise(Random* random, int maxOctaves);
     virtual ~PerlinSimplexNoise();
-    double getValue(double, double) override;
-    void init(Random*, int);
-    arrayWithLength<double> getRegion(arrayWithLength<double>, double, double, int, int, double, double,
-                                      double);
-    arrayWithLength<double> getRegion(arrayWithLength<double>, double, double, int, int, double, double,
-                                      double, double);
+    double getValue(double x, double y) override;
+    void init(Random* random, int maxOctaves);
+    arrayWithLength<double> getRegion(arrayWithLength<double> output, double x, double y, int width,
+                                      int height, double scaleX, double scaleY, double octaveScale);
+    arrayWithLength<double> getRegion(arrayWithLength<double> output, double x, double y, int width,
+                                      int height, double scaleX, double scaleY, double octaveScale,
+                                      double persistence);
 
     SimplexNoise** m_noiseLevels;
     int m_maxOctaves;

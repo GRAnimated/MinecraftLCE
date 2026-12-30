@@ -4,6 +4,7 @@
 #include "nn/os/os_MutexTypes.h"
 #include "nn/vi.h"
 #include "nvn/nvn.h"
+#include "types.h"
 #include <arm_neon.h>
 #include <cstddef>
 #include <cstdint>
@@ -32,7 +33,7 @@ class Renderer : public C4JRender {
 public:
     class Context {
     public:
-        Context(Renderer*, bool);
+        Context(Renderer*, bool creationFlag);
 
         char m_gap0[0x10];
         MatrixStruct m_matrixStacks[4][16];
@@ -81,6 +82,8 @@ public:
 
     Renderer();
 
+    Context* getContext();
+
     static Renderer* sInstance;
 
 private:
@@ -100,19 +103,17 @@ public:
 
     virtual void Tick();
     virtual void UpdateGamma(unsigned short gamma);
-    /** NX maintains four independently selected matrix stacks, each with sixteen entries.
-     */
-    virtual void MatrixMode(int);
+    virtual void MatrixMode(int mode);
     virtual void MatrixSetIdentity();
-    virtual void MatrixTranslate(float, float, float);
+    virtual void MatrixTranslate(float x, float y, float z);
     virtual void MatrixRotate(float, float, float, float);
-    virtual void MatrixScale(float, float, float);
+    virtual void MatrixScale(float x, float y, float z);
     virtual void MatrixPerspective(float, float, float, float);
-    virtual void MatrixOrthogonal(float, float, float, float, float, float);
+    virtual void MatrixOrthogonal(float left, float right, float bottom, float top, float near, float far);
     virtual void MatrixPop();
     virtual void MatrixPush();
     virtual float32x4_t MatrixMult(float* matrix);
-    virtual float* MatrixGet(int);
+    virtual float* MatrixGet(int mode);
     virtual void Set_matrixDirty();
     // unused params were probably used in Xbox One
     virtual void Initialise();
@@ -218,11 +219,11 @@ public:
     virtual void BeginEvent(const wchar_t*);
     virtual void EndEvent();
 
-    static float32x4_t MultWithStack(
-        MatrixStruct);  // MatrixStruct is made up by me, WiiU does seem to have everything
-                        // completly different but they had to use float32x4_t so I think struct
-                        // like this may have been used here, also it may have been literally the same as wiiU
-                        // but just using float32x4_t (some arm optimized float crap)
+    float32x4_t MultWithStack(
+        MatrixStruct input);  // MatrixStruct is made up by me, WiiU does seem to have everything
+                              // completly different but they had to use float32x4_t so I think struct
+                              // like this may have been used here, also it may have been literally the same
+                              // as wiiU but just using float32x4_t (some arm optimized float crap)
 
     char m_gap8[16];
     NVNdevice* m_nvNdevice;
@@ -386,12 +387,4 @@ public:
     int m_elo22;
 };
 
-static_assert(sizeof(MatrixStruct) == 0x40, "Matrix size");
-static_assert(alignof(MatrixStruct) == 0x10, "Matrix alignment");
-static_assert(sizeof(Renderer::Context) == 0x1F30, "Renderer context size");
-static_assert(offsetof(Renderer::Context, m_matrixStacks) == 0x10, "Matrix stack offset");
-static_assert(offsetof(Renderer::Context, m_matrixDirty) == 0x1010, "Matrix dirty offset");
-static_assert(offsetof(Renderer::Context, m_matrixMode) == 0x1024, "Matrix mode offset");
-static_assert(offsetof(Renderer::Context, m_blendState) == 0x1048, "Blend state offset");
-static_assert(offsetof(Renderer::Context, m_creationFlag) == 0x1CE5, "Context flag offset");
-static_assert(offsetof(Renderer::Context, m_textureScaleUI) == 0x1E20, "UI texture scale offset");
+ASSERT_SIZEOF(Renderer::Context, 0x1F30)

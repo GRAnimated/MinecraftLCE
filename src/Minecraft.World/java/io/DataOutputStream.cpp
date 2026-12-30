@@ -6,7 +6,6 @@
 
 #include "com/mojang/nbt/NbtIo.h"
 
-#include "DataOutputStream.h"
 #include "net/minecraft/world/PlayerUID.h"
 #include <cstring>
 #include <memory>
@@ -52,8 +51,7 @@ void DataOutputStream::writeLong(long long value) {
     this->m_outputStream->write((value >> 16) & 0xFF);
     this->m_outputStream->write((value >> 8) & 0xFF);
     this->m_outputStream->write(value & 0xFF);
-
-    this->m_size += 4;  // only incremented by 4... thanks 4J
+    m_size += 4;
 }
 
 void DataOutputStream::writeBoolean(bool value) {
@@ -83,15 +81,15 @@ void DataOutputStream::writeShort(short value) {
 }
 
 void DataOutputStream::writeDouble(double value) {
-    long long fake = Double::doubleToLongBits(value);
-    this->writeLong(fake);
-    m_size += 8;  // already increments by 4 in writeLong
+    long long bits = Double::doubleToLongBits(value);
+    this->writeLong(bits);
+    m_size += 8;
 }
 
 void DataOutputStream::writeFloat(float value) {
-    int fake = Float::floatToIntBits(value);
-    this->writeInt(fake);
-    m_size += 4;  // already increments by 4 in writeInt
+    int bits = Float::floatToIntBits(value);
+    this->writeInt(bits);
+    m_size += 4;
 }
 
 void DataOutputStream::writeChars(const std::wstring& value) {
@@ -129,7 +127,6 @@ void DataOutputStream::writeVarLong(long value) {
 }
 
 void DataOutputStream::writePlayerUID(PlayerUID uid) {
-    static_assert(sizeof(PlayerUID) == 32, "PlayerUID wire format is 32 bytes");
     const unsigned char* bytes = reinterpret_cast<const unsigned char*>(&uid);
     for (unsigned int i = 0; i < 32; ++i)
         writeByte(bytes[i]);

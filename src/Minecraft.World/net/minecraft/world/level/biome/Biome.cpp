@@ -909,7 +909,6 @@ void Biome::staticCtor() {
     Biome::DEFAULT = Biome::OCEAN;
 }
 
-// name guessed
 eMinecraftColour Biome::getPreviewColor() {
     return m_previewColor;
 }
@@ -1041,25 +1040,23 @@ float Biome::getScale() {
 
 extern const float gFreezingTemperature;
 
-Biome::LegacyBlockData Biome::STONE(1, 0);
-Biome::LegacyBlockData Biome::AIR(0, 0);
-Biome::LegacyBlockData Biome::BEDROCK(7, 0);
-Biome::LegacyBlockData Biome::GRAVEL(13, 0);
-Biome::LegacyBlockData Biome::RED_SANDSTONE(179, 0);
-Biome::LegacyBlockData Biome::SANDSTONE(24, 0);
-Biome::LegacyBlockData Biome::ICE(79, 0);
-Biome::LegacyBlockData Biome::WATER(9, 0);
+Biome::BlockPair Biome::STONE(1, 0);
+Biome::BlockPair Biome::AIR(0, 0);
+Biome::BlockPair Biome::BEDROCK(7, 0);
+Biome::BlockPair Biome::GRAVEL(13, 0);
+Biome::BlockPair Biome::RED_SANDSTONE(179, 0);
+Biome::BlockPair Biome::SANDSTONE(24, 0);
+Biome::BlockPair Biome::ICE(79, 0);
+Biome::BlockPair Biome::WATER(9, 0);
 
 void Biome::buildSurfaceAt(Level* level, Random& random, ChunkPrimer* primer, int x, int z, double noise) {
     buildSurfaceAtDefault(level, random, primer, x, z, noise);
 }
 
-/** Surface data uses the original lower 128-layer primer indexing and sea level 63.
- */
 void Biome::buildSurfaceAtDefault(Level*, Random& random, ChunkPrimer* primer, int x, int z, double noise) {
     PIXBeginNamedEvent(0.0f, "Biome::buildSurfaceAtDefault");
-    LegacyBlockData surface = m_grass;
-    LegacyBlockData filler = m_dirt;
+    BlockPair surface = m_grass;
+    BlockPair filler = m_dirt;
     LevelGenerationOptions* options = CConsoleMinecraftApp::sInstance.getLevelGenerationOptions();
     if (options)
         options->getBiomeOverride(m_biomeId, &filler, &surface);
@@ -1107,7 +1104,6 @@ void Biome::buildSurfaceAtDefault(Level*, Random& random, ChunkPrimer* primer, i
                 primer->setBlockAndData(index, filler.m_id, filler.m_data);
                 --remaining;
                 if (remaining == 0) {
-                    // The branch state is constant zero in the Switch executable.
                     remaining = 0;
                     if (depth > 1 && filler.m_id == 12) {
                         remaining = random.nextInt(4) + (y - 63 < 0 ? 0 : y - 63);

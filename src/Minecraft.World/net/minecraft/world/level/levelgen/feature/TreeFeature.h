@@ -10,12 +10,12 @@ public:
     static void staticCtor();
     TreeFeature(bool update);
     TreeFeature(bool update, int minHeight, const BlockState* trunk, const BlockState* leaves, bool vines);
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 
-    bool prepareSpawn(Level*, const BlockPos&, int height);
-    void placeLeaf(Level*, const MutableBlockPos&);
-    void addHangingVine(Level*, const BlockPos&, const BooleanProperty*);
-    void placeCocoa(Level*, int age, const BlockPos&, const Direction*);
+    bool prepareSpawn(Level* level, const BlockPos& pos, int height);
+    void placeLeaf(Level* level, const MutableBlockPos& pos);
+    void addHangingVine(Level* level, const BlockPos& pos, const BooleanProperty* property);
+    void placeCocoa(Level* level, int age, const BlockPos& pos, const Direction* direction);
 
     static const BlockState* TRUNK;
     static const BlockState* LEAVES;

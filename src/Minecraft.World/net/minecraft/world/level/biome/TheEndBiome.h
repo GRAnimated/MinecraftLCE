@@ -9,6 +9,6 @@ public:
 
     int getBaseClass() override;
     unsigned int getSkyColor(float) override;
-    Vec3* getFogColor(float, float) const override;
+    Vec3* getFogColor(float timeOfDay, float) const override;
     bool isNatural() override;
 };

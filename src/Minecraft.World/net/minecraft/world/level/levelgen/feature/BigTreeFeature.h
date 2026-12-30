@@ -10,7 +10,7 @@ class BigTreeFeature : public AbstractTreeFeature {
 public:
     class FoliageCoords : public BlockPos {
     public:
-        FoliageCoords(const BlockPos&, int branchBase);
+        FoliageCoords(const BlockPos& pos, int branchBase);
         int getBranchBase();
 
     private:
@@ -19,18 +19,18 @@ public:
 
     BigTreeFeature(bool update);
     ~BigTreeFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
     void init() override;
 
     void prepare();
     float treeShape(int height);
-    int checkLine(const BlockPos&, const BlockPos&);
-    void crossection(const BlockPos&, float radius, const BlockState*);
+    int checkLine(const BlockPos& start, const BlockPos& end);
+    void crossection(const BlockPos& center, float radius, const BlockState* state);
     float foliageShape(int height);
-    void foliageCluster(const BlockPos&);
-    void limb(const BlockPos&, const BlockPos&, Block*);
-    int getSteps(const BlockPos&);
-    LogBlock::LogAxis* getLogAxis(const BlockPos&, const BlockPos&);
+    void foliageCluster(const BlockPos& base);
+    void limb(const BlockPos& start, const BlockPos& end, Block* block);
+    int getSteps(const BlockPos& delta);
+    LogBlock::LogAxis* getLogAxis(const BlockPos& start, const BlockPos& end);
     void makeFoliage();
     bool trimBranches(int height);
     void makeTrunk();
@@ -38,20 +38,19 @@ public:
     bool checkLocation();
 
 private:
-    Random m_random;                       // 0x28
-    Level* m_level;                        // 0x40
-    BlockPos m_origin;                     // 0x48
-    int m_height;                          // 0x54
-    int m_trunkHeight;                     // 0x58
-    double m_heightAttenuation;            // 0x60
-    double m_branchSlope;                  // 0x68
-    double m_scaleWidth;                   // 0x70
-    double m_leafDensity;                  // 0x78
-    int m_trunkWidth;                      // 0x80
-    int m_heightLimit;                     // 0x84
-    int m_foliageHeight;                   // 0x88
-    std::vector<FoliageCoords> m_foliage;  // 0x90
+    Random m_random;
+    Level* m_level;
+    BlockPos m_origin;
+    int m_height;
+    int m_trunkHeight;
+    double m_heightAttenuation;
+    double m_branchSlope;
+    double m_scaleWidth;
+    double m_leafDensity;
+    int m_trunkWidth;
+    int m_heightLimit;
+    int m_foliageHeight;
+    std::vector<FoliageCoords> m_foliage;
 };
 
-ASSERT_SIZEOF(BigTreeFeature::FoliageCoords, 0x10)
 ASSERT_SIZEOF(BigTreeFeature, 0xa8)

@@ -12,11 +12,11 @@ public:
                         bool vines);
     virtual void postPlaceTree(Level*, Random&, const BlockPos&);
 
-    bool isFree(Block*);
-    void setDirtAt(Level*, const BlockPos&);
-    void addVine(Level*, const BlockPos&, const BooleanProperty*);
-    bool placeTrunk(Level*, const BlockPos&, Random&, int height);
-    void placeFallenTrunk(Level*, const BlockPos&, Random&, int height);
+    bool isFree(Block* block);
+    void setDirtAt(Level* level, const BlockPos& pos);
+    void addVine(Level* level, const BlockPos& pos, const BooleanProperty* property);
+    bool placeTrunk(Level* level, const BlockPos& pos, Random& random, int height);
+    void placeFallenTrunk(Level* level, const BlockPos& pos, Random& random, int height);
 
 protected:
     int m_minHeight;

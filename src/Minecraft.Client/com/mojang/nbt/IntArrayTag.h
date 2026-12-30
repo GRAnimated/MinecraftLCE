@@ -9,7 +9,7 @@ public:
     IntArrayTag(arrayWithLength<int> data);
 
     void write(DataOutput*) override;
-    void load(DataInput*, int) override;
+    void load(DataInput* inputStream, int) override;
     std::wstring toString() override;
     u8 getId() override;
     ~IntArrayTag() override;

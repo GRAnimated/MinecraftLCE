@@ -1,17 +1,18 @@
 #pragma once
 
 #include "net/minecraft/world/level/material/MaterialColor.h"
+#include "types.h"
 #include <string>
 #include <unordered_map>
 
 class ColourTable {
 public:
-    ColourTable(unsigned char*, unsigned int);
-    ColourTable(const ColourTable&, unsigned char*, unsigned int);
+    ColourTable(unsigned char* data, unsigned int size);
+    ColourTable(const ColourTable& original, unsigned char* data, unsigned int size);
     static void staticCtor();
-    unsigned int getColour(eMinecraftColour);
-    void read(unsigned char*, unsigned int);
-    void setColour(const std::wstring&, unsigned int);
+    unsigned int getColour(eMinecraftColour colour);
+    void read(unsigned char* data, unsigned int size);
+    void setColour(const std::wstring& name, unsigned int value);
 
     static constexpr unsigned int COLOUR_COUNT = 486;
     unsigned int m_colours[COLOUR_COUNT];
@@ -21,4 +22,4 @@ private:
     static std::unordered_map<std::wstring, int> s_nameToColour;
 };
 
-static_assert(sizeof(ColourTable) == 0x798, "Original colour table contains 486 words");
+ASSERT_SIZEOF(ColourTable, 0x798)

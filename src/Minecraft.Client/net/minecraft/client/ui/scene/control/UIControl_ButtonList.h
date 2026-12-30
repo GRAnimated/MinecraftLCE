@@ -8,5 +8,5 @@ public:
     UIControl_ButtonList();
 
     void addItem(const std::wstring&, int);
-    bool setupControl(UIScene*, fuiRenderNode*, const std::string&) override;
+    bool setupControl(UIScene* scene, fuiRenderNode* node, const std::string& name) override;
 };

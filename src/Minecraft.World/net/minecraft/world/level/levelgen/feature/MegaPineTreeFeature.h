@@ -10,11 +10,11 @@ public:
     MegaPineTreeFeature(bool update, bool useBaseHeight);
     ~MegaPineTreeFeature() override;
     static void staticCtor();
-    bool place(Level*, Random&, const BlockPos&) override;
-    void postPlaceTree(Level*, Random&, const BlockPos&) override;
-    void createCrown(Level*, int x, int z, int y, int radius, Random&);
-    void placePodzolAt(Level*, const BlockPos&);
-    void placePodzolCircle(Level*, const BlockPos&);
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
+    void postPlaceTree(Level* level, Random& random, const BlockPos& pos) override;
+    void createCrown(Level* level, int x, int z, int y, int radius, Random& random);
+    void placePodzolAt(Level* level, const BlockPos& pos);
+    void placePodzolCircle(Level* level, const BlockPos& pos);
 
 private:
     bool m_useBaseHeight;

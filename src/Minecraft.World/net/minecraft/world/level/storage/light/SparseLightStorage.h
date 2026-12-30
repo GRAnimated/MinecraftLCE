@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include "java/io/DataOutputStream.h"
 #include <vector>
 
@@ -42,9 +44,7 @@ private:
     static int sRetirementSlot;
     static XLockFreeStack<unsigned char> sRetired[3];
 
-    /** Low 48 bits: buffer pointer; high 16 bits: number of explicit 128-byte slabs.
-     */
     unsigned long long m_packed;
 };
 
-static_assert(sizeof(SparseLightStorage) == 8, "SparseLightStorage Switch layout");
+ASSERT_SIZEOF(SparseLightStorage, 8)

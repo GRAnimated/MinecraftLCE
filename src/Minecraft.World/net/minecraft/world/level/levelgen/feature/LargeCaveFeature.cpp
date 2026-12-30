@@ -107,9 +107,9 @@ void LargeCaveFeature::addTunnel(long long seed, int chunkX, int chunkZ, ChunkPr
 
                 if (!water) {
                     MutableBlockPos pos(0, 0, 0);
-                    Biome::LegacyBlockData lava(
+                    Biome::BlockPair lava(
                         11, Blocks::LAVA->convertBlockStateToLegacyData(Blocks::LAVA->defaultBlockState()));
-                    Biome::LegacyBlockData air(0, 0);
+                    Biome::BlockPair air(0, 0);
                     for (int ix = minX; ix < maxX; ix++) {
                         double localX = (ix + chunkX * 16 + 0.5 - x) / radius;
                         for (int iz = minZ; iz < maxZ; iz++) {
@@ -160,19 +160,18 @@ void LargeCaveFeature::addTunnel(long long seed, int chunkX, int chunkZ, ChunkPr
     }
 }
 
-// name guessed
 // NON_MATCHING | score: 325 (lower is better)
 bool LargeCaveFeature::canReplaceBlock(int id, int above) {
     switch (id) {
-    case 1:    // Stone
-    case 2:    // Grass
-    case 3:    // Dirt
-    case 24:   // Sandstone
-    case 78:   // Snow layer
-    case 110:  // Mycelium
-    case 159:  // Stained hardened clay
-    case 172:  // Hardened clay
-    case 179:  // Red sandstone
+    case 1:
+    case 2:
+    case 3:
+    case 24:
+    case 78:
+    case 110:
+    case 159:
+    case 172:
+    case 179:
         return true;
     default:
         if (id == 12 || id == 13) {

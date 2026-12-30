@@ -9,29 +9,30 @@ class ListTag;
 
 class Inventory : public Container {
 public:
-    explicit Inventory(Player*);
+    explicit Inventory(Player* player);
     Inventory(const Inventory&) = delete;
     Inventory& operator=(const Inventory&) = delete;
 
     const not_null_ptr<ItemInstance>& getSelected();
-    static bool isHotbarSlot(int);
+    static bool isHotbarSlot(int slot);
     static int getSelectionSize();
-    void swapPaint(int);
-    bool add(not_null_ptr<ItemInstance>);
-    bool add(int, not_null_ptr<ItemInstance>);
-    bool hasResource(Item*);
+    void swapPaint(int direction);
+    bool add(not_null_ptr<ItemInstance> item);
+    bool add(int slot, not_null_ptr<ItemInstance> item);
+    bool hasResource(Item* item);
     int getFreeSlot();
-    int getSlotWithRemainingSpace(not_null_ptr<ItemInstance>);
-    bool hasRemainingSpaceForItem(not_null_ptr<ItemInstance>, not_null_ptr<ItemInstance>, bool);
-    bool isSameItem(not_null_ptr<ItemInstance>, not_null_ptr<ItemInstance>, bool);
-    int addResource(not_null_ptr<ItemInstance>);
-    int addResource(int, not_null_ptr<ItemInstance>);
-    void removeItem(not_null_ptr<ItemInstance>);
-    not_null_ptr<ItemInstance> getArmor(int);
-    void setCarried(not_null_ptr<ItemInstance>);
+    int getSlotWithRemainingSpace(not_null_ptr<ItemInstance> item);
+    bool hasRemainingSpaceForItem(not_null_ptr<ItemInstance> slot, not_null_ptr<ItemInstance> item,
+                                  bool ignoreTags);
+    bool isSameItem(not_null_ptr<ItemInstance> first, not_null_ptr<ItemInstance> second, bool ignoreTags);
+    int addResource(not_null_ptr<ItemInstance> item);
+    int addResource(int slot, not_null_ptr<ItemInstance> item);
+    void removeItem(not_null_ptr<ItemInstance> item);
+    not_null_ptr<ItemInstance> getArmor(int index);
+    void setCarried(not_null_ptr<ItemInstance> item);
     not_null_ptr<ItemInstance> getCarried();
-    ListTag* save(ListTag*);
-    void load(ListTag*);
+    ListTag* save(ListTag* tags);
+    void load(ListTag* tags);
 
     std::wstring getName() override;
     std::wstring getCustomName() override;
@@ -40,13 +41,13 @@ public:
     ~Inventory() override;
     int getContainerSize() override;
     bool isEmpty() override;
-    not_null_ptr<ItemInstance> getItem(unsigned int) override;
-    not_null_ptr<ItemInstance> removeItem(unsigned int, int) override;
-    not_null_ptr<ItemInstance> removeItemNoUpdate(int) override;
-    void setItem(unsigned int, not_null_ptr<ItemInstance>) override;
+    not_null_ptr<ItemInstance> getItem(unsigned int index) override;
+    not_null_ptr<ItemInstance> removeItem(unsigned int index, int count) override;
+    not_null_ptr<ItemInstance> removeItemNoUpdate(int slot) override;
+    void setItem(unsigned int index, not_null_ptr<ItemInstance> item) override;
     int getMaxStackSize() override;
     void setChanged() override;
-    bool stillValid(std::shared_ptr<Player>) override;
+    bool stillValid(std::shared_ptr<Player> player) override;
     void startOpen(std::shared_ptr<Player>) override;
     void stopOpen(std::shared_ptr<Player>) override;
     bool canPlaceItem(int, not_null_ptr<ItemInstance>) override;
@@ -69,7 +70,7 @@ public:
     int m_timesChanged;
 
 private:
-    NonNullList<not_null_ptr<ItemInstance>> getSlotList(unsigned int&);
+    NonNullList<not_null_ptr<ItemInstance>> getSlotList(unsigned int& index);
 };
 
 ASSERT_SIZEOF(Inventory, 0x100)

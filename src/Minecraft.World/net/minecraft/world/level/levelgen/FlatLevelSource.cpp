@@ -19,6 +19,7 @@
 #include "net/minecraft/world/level/levelgen/feature/OceanMonumentFeature.h"
 #include "net/minecraft/world/level/levelgen/feature/VillageFeature.h"
 #include "net/minecraft/world/level/levelgen/feature/WoodlandMansionFeature.h"
+#include "net/minecraft/world/level/levelgen/flat/FlatLayerInfo.h"
 #include "net/minecraft/world/level/storage/LevelData.h"
 #include <algorithm>
 #include <cstring>
@@ -102,13 +103,11 @@ FlatLevelSource::~FlatLevelSource() {
     delete[] m_blockData.m_data;
 }
 
-// name guessed
 void FlatLevelSource::prepareHeights(int, int, ChunkPrimer* primer) {
     memcpy(primer->getBlockIds().m_data, m_blockIds.m_data, m_blockIds.m_length);
     memcpy(primer->getBlockData().m_data, m_blockData.m_data, m_blockData.m_length);
 }
 
-// name guessed
 bool FlatLevelSource::isFlat() {
     return true;
 }

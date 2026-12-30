@@ -6,5 +6,5 @@ class ItemWaterPotionFix : public DataFix {
 public:
     ItemWaterPotionFix();
     int getVersion() override;
-    CompoundTag* fix(CompoundTag*) override;
+    CompoundTag* fix(CompoundTag* tag) override;
 };

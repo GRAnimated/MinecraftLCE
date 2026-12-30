@@ -10,7 +10,6 @@
 #include "net/minecraft/world/level/block/state/BlockState.h"
 #include "net/minecraft/world/level/levelgen/ChunkPrimer.h"
 
-// name guessed
 // NON_MATCHING | score: 31717 (lower is better)
 void CanyonFeature::addTunnel(long long seed, int chunkX, int chunkZ, ChunkPrimer* primer, double x, double y,
                               double z, float width, float yaw, float pitch, int startStep, int endStep,
@@ -107,9 +106,9 @@ void CanyonFeature::addTunnel(long long seed, int chunkX, int chunkZ, ChunkPrime
 
                 if (!water) {
                     MutableBlockPos pos;
-                    Biome::LegacyBlockData lava(10, Blocks::FLOWING_LAVA->convertBlockStateToLegacyData(
-                                                        Blocks::FLOWING_LAVA->defaultBlockState()));
-                    Biome::LegacyBlockData air(0, 0);
+                    Biome::BlockPair lava(10, Blocks::FLOWING_LAVA->convertBlockStateToLegacyData(
+                                                  Blocks::FLOWING_LAVA->defaultBlockState()));
+                    Biome::BlockPair air(0, 0);
                     for (int ix = minX; ix < maxX; ix++) {
                         double localX = (ix + chunkX * 16 + 0.5 - x) / radius;
                         for (int iz = minZ; iz < maxZ; iz++) {
@@ -161,7 +160,6 @@ void CanyonFeature::addTunnel(long long seed, int chunkX, int chunkZ, ChunkPrime
     }
 }
 
-// name guessed
 void CanyonFeature::addFeature(Level*, int sourceX, int sourceZ, int chunkX, int chunkZ,
                                ChunkPrimer* primer) {
     if (m_random.nextInt(50) != 0)
@@ -177,6 +175,5 @@ void CanyonFeature::addFeature(Level*, int sourceX, int sourceZ, int chunkX, int
     float firstWidth = m_random.nextFloat() * 2.0f;
     float width = (firstWidth + m_random.nextFloat()) * 2.0f;
     addTunnel(m_random.nextLong(), chunkX, chunkZ, primer, x, y, z, width, yaw, pitch, 0, 0, 3.0);
-    // The reference registers X/Y here, although the marker service accepts X/Z.
     CConsoleMinecraftApp::sInstance.addGeneratedFeature(4, markerX, markerZ);
 }

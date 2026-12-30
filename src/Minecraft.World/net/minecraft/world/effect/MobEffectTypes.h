@@ -2,15 +2,14 @@
 
 #include "net/minecraft/world/effect/MobEffect.h"
 
-/** Preserve the original subclass vtables as external dependencies while their
- * destructors await reconstruction.
- */
 class AbsoptionMobEffect : public MobEffect {
 public:
     AbsoptionMobEffect(bool harmful, eMinecraftColour color);
     ~AbsoptionMobEffect() override;
-    void removeAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap*, int) override;
-    void addAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap*, int) override;
+    void removeAttributeModifiers(const std::shared_ptr<LivingEntity>& entity, BaseAttributeMap* attributes,
+                                  int amplifier) override;
+    void addAttributeModifiers(const std::shared_ptr<LivingEntity>& entity, BaseAttributeMap* attributes,
+                               int amplifier) override;
 };
 
 class AttackDamageMobEffect : public MobEffect {
@@ -26,7 +25,8 @@ class HealthBoostMobEffect : public MobEffect {
 public:
     HealthBoostMobEffect(bool harmful, eMinecraftColour color);
     ~HealthBoostMobEffect() override;
-    void removeAttributeModifiers(const std::shared_ptr<LivingEntity>&, BaseAttributeMap*, int) override;
+    void removeAttributeModifiers(const std::shared_ptr<LivingEntity>& entity, BaseAttributeMap* attributes,
+                                  int amplifier) override;
 };
 
 class InstantenousMobEffect : public MobEffect {

@@ -10,6 +10,6 @@ bool InstantenousMobEffect::isInstantenous() {
 }
 
 // name guessed
-bool InstantenousMobEffect::isDurationEffectTick(int tick, int) {
+bool InstantenousMobEffect::isDurationEffectTick(int tick, int amplifier) {
     return tick > 0;
 }

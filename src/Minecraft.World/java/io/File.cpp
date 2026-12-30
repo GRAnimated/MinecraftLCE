@@ -1,7 +1,6 @@
 #include "java/io/File.h"
 
 #include <cstdlib>
-#include <cstring>
 
 #include "fui/fuiFile.h"
 
@@ -47,13 +46,10 @@ std::wstring File::getName() const {
 std::wstring File::ext() const {
     const std::wstring name = getName();
     const auto dot = name.find(std::wstring(L"."));
-    // The executable uses the first dot and includes it in the extension.
     if (dot == std::wstring::npos || dot == 0)
         return std::wstring(L"");
     return std::wstring(name, dot, std::wstring::npos);
 }
-
-int DeleteFileA(const char*);
 
 // NON_MATCHING | score: 1020 (lower is better)
 bool File::_delete() {
@@ -125,7 +121,6 @@ std::wstring filenametowstring(const char* name) {
 }
 
 std::wstring char16towstring(wchar_t* name) {
-    // FileEntry stores 16-bit characters even where wchar_t is 32 bits.
     const unsigned short* units = reinterpret_cast<const unsigned short*>(name);
     std::wstring decoded;
     while (*units)
@@ -133,16 +128,10 @@ std::wstring char16towstring(wchar_t* name) {
     return decoded;
 }
 
-/** These two legacy Windows adapters really are constant-return stubs in the
- * Switch executable (0x71006081f0 and 0x7100608514). Do not use them on PC.
- */
-
-// name guessed
 int DeleteFileA(const char*) {
     return 0;
 }
 
-// name guessed
 bool WriteFile(nn::fs::FileHandle*, const void*, unsigned int, unsigned int*, _OVERLAPPED*) {
     return true;
 }

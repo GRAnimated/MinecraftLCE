@@ -195,10 +195,10 @@ public:
     bool hasInvisiblePrivilege();
     bool isAllowedToFly();
     bool hasInvulnerablePrivilege();
-    // name guessed: the unnamed entries at 0x71002d0d68 and 0x71002d0e10.
+    // name guessed
     bool usesLegacyFoodHealing();
     bool isHurt();
-    void causeFoodExhaustion(float);
+    void causeFoodExhaustion(float exhaustion);
     FoodData* getFoodData();
     int getPlayerGamePrivilege(EPlayerGamePrivileges);
     bool CheckPowerup(PowerupItems::eGlide_Timed_Powerup_ID);

@@ -15,33 +15,33 @@ class ItemInstance;
 
 class DataOutputStream : public OutputStream, public DataOutput {
 public:
-    DataOutputStream(OutputStream*);
+    DataOutputStream(OutputStream* output);
 
     virtual ~DataOutputStream();
     void write(unsigned int) override;
-    void write(arrayWithLength<unsigned char>) override;
-    void write(arrayWithLength<unsigned char>, unsigned int, unsigned int) override;
+    void write(arrayWithLength<unsigned char> bytes) override;
+    void write(arrayWithLength<unsigned char> bytes, unsigned int start, unsigned int length) override;
     void close() override;
     void flush() override;
-    void writeBytes(arrayWithLength<unsigned char>) override;
+    void writeBytes(arrayWithLength<unsigned char> bytes) override;
     void writeByte(unsigned char) override;
-    void writeDouble(double) override;
-    void writeFloat(float) override;
+    void writeDouble(double value) override;
+    void writeFloat(float value) override;
     void writeInt(int) override;
-    void writeLong(long long) override;
+    void writeLong(long long value) override;
     void writeShort(short) override;
     virtual void writeUnsignedShort(unsigned short);
-    void writeChar(wchar_t) override;
+    void writeChar(wchar_t value) override;
     void writeChars(const std::wstring& str) override;
     void writeBoolean(bool) override;
-    void writeUTF(const std::wstring&) override;
-    void writePlayerUID(PlayerUID) override;
+    void writeUTF(const std::wstring& value) override;
+    void writePlayerUID(PlayerUID uid) override;
 
-    void writeVarInt(int);
-    void writeVarLong(long);
-    void writeBlockPos(const BlockPos&);
-    void writeItem(not_null_ptr<ItemInstance>);
-    void writeNbt(CompoundTag*);
+    void writeVarInt(int value);
+    void writeVarLong(long value);
+    void writeBlockPos(const BlockPos& pos);
+    void writeItem(not_null_ptr<ItemInstance> item);
+    void writeNbt(CompoundTag* tag);
 
     void deleteChildStream();
 

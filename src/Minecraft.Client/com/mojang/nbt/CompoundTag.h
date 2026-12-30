@@ -13,19 +13,17 @@ class CompoundTag : public Tag {
 public:
     CompoundTag();
 
-    void write(DataOutput*) override;
-    void load(DataInput*, int) override;
+    void write(DataOutput* output) override;
+    void load(DataInput* input, int depth) override;
     std::wstring toString() override;
     u8 getId() override;
     void print(const std::wstring&, char*, std::wostream&) override;
     ~CompoundTag();
-    bool equals(Tag*) override;
+    bool equals(Tag* other) override;
     CompoundTag* copy() override;
     void stripEmptyChildren() override;
     bool isEmpty() const override;
-    void remove(const std::wstring&);
-    /** Caller owns the returned vector; entries are copies of child names.
-     */
+    void remove(const std::wstring& name);
     std::vector<std::wstring>* getAllKeys();
     std::unordered_map<std::wstring, Tag*>* getAllTags();
 
@@ -71,12 +69,7 @@ public:
      */
     float getFloat(const std::wstring& name);
 
-    /** Gets a child `List Tag`
-     *
-     *  @param name The name of the child tag
-     *  @param length The element tag type
-     */
-    ListTag* getList(const std::wstring& name, int length);
+    ListTag* getList(const std::wstring& name, int type);
 
     /** Gets a child `Tag` with the provided name
      *
@@ -84,11 +77,6 @@ public:
      */
     Tag* get(const std::wstring& name);
 
-    /** Gets a child `List Tag` without allocating
-     *
-     *  @param name The name of the child tag
-     *  @param length The element tag type
-     */
     const ListTag* fjSafeGetListTag(const std::wstring& name, int type) const;
 
     /** Checks if a child with the provided name exists
@@ -154,15 +142,10 @@ public:
      */
     void putFloat(const std::wstring& name, float value);
 
-    /** Adds an `std::wstring`
-     *
-     *  @param name The name of the string
-     *  @param str The string
-     */
-    void putString(const std::wstring& name, const std::wstring& str);
+    void putString(const std::wstring& name, const std::wstring& value);
 
-    void putByteArray(const std::wstring&, arrayWithLength<u8>);
-    arrayWithLength<u8> getByteArray(const std::wstring&);
+    void putByteArray(const std::wstring& name, arrayWithLength<u8> value);
+    arrayWithLength<u8> getByteArray(const std::wstring& name);
 
     std::unordered_map<std::wstring, Tag*> m_childTags;
 };

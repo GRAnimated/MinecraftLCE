@@ -17,7 +17,6 @@ void fuiRenderNodeTimeline::progogateBoundsFromChild() {
     } while (cur);
 }
 
-// 0x710048f040. A timeline object is a serialized fuiTimeline record.
 // NON_MATCHING | score: 620 (lower is better)
 fuiRenderNodeTimeline::fuiRenderNodeTimeline(fuiRenderNode* stage, fuiRenderNode* parent, fuiObject* object,
                                              unsigned int depth, unsigned char flags, fuiRGBA* colour,
@@ -108,7 +107,6 @@ void fuiRenderNodeTimeline::setFrame(unsigned int frame) {
 
 // NON_MATCHING | score: 1365 (lower is better)
 void fuiRenderNodeTimeline::expandBoundsFromChild(fuiRect& rect) {
-    // Original MI selects retain the current bits for equal or unordered bounds.
     m_rect.m_inX = *(rect.m_inX < m_rect.m_inX ? &rect.m_inX : &m_rect.m_inX);
     m_rect.m_axX = *(m_rect.m_axX < rect.m_axX ? &rect.m_axX : &m_rect.m_axX);
     m_rect.m_inY = *(rect.m_inY < m_rect.m_inY ? &rect.m_inY : &m_rect.m_inY);

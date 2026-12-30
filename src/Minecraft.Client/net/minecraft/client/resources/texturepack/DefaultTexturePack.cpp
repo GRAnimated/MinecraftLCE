@@ -30,7 +30,6 @@ void* DefaultTexturePack::unk14() {
 }
 
 // name guessed
-// NON_MATCHING | score: 0 (lower is better)
 DefaultTexturePack::DefaultTexturePack()
     : AbstractTexturePack(0, nullptr, std::wstring(L10N::GetString(StringIDs::Minecraft)), nullptr) {
     loadIcon();

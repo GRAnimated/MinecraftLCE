@@ -979,8 +979,7 @@ bool Block::isExceptionBlockForAttachingPlusPiston(Block* block) {
     return Block::isExceptionBlockForAttaching(block);
 }
 
-/** Allocates the full object sizes, including fields absent from partial class declarations. */
-// NON_MATCHING | score: 60165 (lower is better)
+// NON_MATCHING | score: 60185 (lower is better)
 void Block::staticCtor() {
     DEFAULT_FACING = DirectionProperty::create(L"facing");
     HORIZONTAL_FACING = DirectionProperty::create(L"facing", Direction::Plane::HORIZONTAL);
@@ -3601,7 +3600,6 @@ void Block::staticCtor() {
         } else {
             StairBlock* s = dynamic_cast<StairBlock*>(block);
             HalfSlabBlock* b = dynamic_cast<HalfSlabBlock*>(block);
-            // The original uses opacity here; emission is a separate field.
             if (block != farmBlock && block != grassPathBlock && !s && !b)
                 block->m_field3C = block->m_lightBlock == 0 || block->m_isBlocksLight;
             else

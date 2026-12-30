@@ -89,7 +89,6 @@ bool TheEndLevelSource::fjIslandCheck(int x, int z) {
     return fjIslandProximity(x, z) < 3.0;
 }
 
-// name guessed
 double TheEndLevelSource::fjIslandProximity(int x, int z) {
     const int* island = endNearestIsland(x, z);
     if (island == endIslandCenters[0])
@@ -137,7 +136,6 @@ float TheEndLevelSource::getIslandHeightValue(int x, int z, int offsetX, int off
     return height;
 }
 
-// name guessed
 // NON_MATCHING | score: 3513 (lower is better)
 arrayWithLength<double> TheEndLevelSource::getHeights(arrayWithLength<double> result, int x, int y, int z,
                                                       int width, int height, int depth) {
@@ -163,7 +161,6 @@ arrayWithLength<double> TheEndLevelSource::getHeights(arrayWithLength<double> re
                 double b = high[index] / 512.0;
                 double blend = (main[index] / 10.0 + 1.0) * 0.5;
                 double density = a;
-                // Unordered comparisons take the interpolation branch in the Switch routine.
                 if (!(blend < 0.0)) {
                     density = b;
                     if (!(blend > 1.0))
@@ -196,7 +193,6 @@ arrayWithLength<double> TheEndLevelSource::getHeights(arrayWithLength<double> re
     return result;
 }
 
-// name guessed
 // NON_MATCHING | score: 6095 (lower is better)
 void TheEndLevelSource::prepareHeights(int x, int z, ChunkPrimer* primer) {
     arrayWithLength<double> heights;
@@ -239,7 +235,6 @@ void TheEndLevelSource::prepareHeights(int x, int z, ChunkPrimer* primer) {
     delete[] heights.m_data;
 }
 
-// name guessed
 void TheEndLevelSource::buildSurfaces(ChunkPrimer* primer) {
     for (int x = 0; x < 16; ++x) {
         for (int z = 0; z < 16; ++z) {

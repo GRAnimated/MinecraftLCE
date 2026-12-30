@@ -1,6 +1,8 @@
 #include "NX/Thread/C4JThreadImpl.h"
 #include "net/minecraft/core/System.h"
 
+#include <nn/os.h>
+
 void C4JThreadImpl::Run() {
     this->m_startTime = System::processTimeInMilliSecs();
     this->m_hasStarted = true;

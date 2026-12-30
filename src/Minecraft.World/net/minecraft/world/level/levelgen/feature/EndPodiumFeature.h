@@ -6,7 +6,7 @@
 class EndPodiumFeature : public Feature {
 public:
     explicit EndPodiumFeature(bool active);
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random&, const BlockPos& pos) override;
 
 private:
     bool m_active;

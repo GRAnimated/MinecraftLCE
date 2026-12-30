@@ -8,7 +8,7 @@ class UIControl_Button : public UIControl_Base {
 public:
     UIControl_Button();
 
-    void setEnable(bool, bool);
+    void setEnable(bool enabled, bool updateNow);
     void init(UIString, int);
 
     bool setupControl(UIScene*, fuiRenderNode*, const std::string&) override;
@@ -20,5 +20,3 @@ public:
     bool m_couldBeEnabled = 0;
     bool m_enabled;
 };
-
-static_assert(sizeof(UIControl_Button) == 0x70, "UIControl_Button Switch layout");

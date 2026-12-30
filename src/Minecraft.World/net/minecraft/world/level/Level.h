@@ -205,10 +205,10 @@ public:
     LevelStorage* getLevelStorage();
     void setSavedData(const std::wstring&, std::shared_ptr<SavedData>);
     std::vector<std::shared_ptr<Entity>>* getEntitiesOfClass(const std::type_info&, AABB const*);
-    bool shouldFreezeIgnoreNeighbors(const BlockPos&);
-    bool shouldFreeze(const BlockPos&, bool checkNeighbors);
-    bool shouldFreezeWithNeighbors(const BlockPos&);
-    bool isWaterAt(const BlockPos&);
+    bool shouldFreezeIgnoreNeighbors(const BlockPos& pos);
+    bool shouldFreeze(const BlockPos& pos, bool checkNeighbors);
+    bool shouldFreeze(const BlockPos& pos);
+    bool isWaterAt(const BlockPos& pos);
     bool shouldSnow(const BlockPos&, bool);
     bool isFindingSpawn();
     unsigned int countInstanceOf(eINSTANCEOF, bool, unsigned int*, unsigned int*);

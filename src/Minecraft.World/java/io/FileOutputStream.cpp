@@ -2,8 +2,6 @@
 
 #include "java/io/File.h"
 
-bool WriteFile(nn::fs::FileHandle*, const void*, unsigned int, unsigned int*, _OVERLAPPED*);
-
 FileOutputStream::FileOutputStream(const File& file) {
     m_file = reinterpret_cast<nn::fs::FileHandle*>(-1);
     if (!file.exists() || !isDirectory(file.m_name)) {

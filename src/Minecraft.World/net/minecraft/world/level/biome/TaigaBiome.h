@@ -10,10 +10,11 @@ public:
     ~TaigaBiome() override = default;
 
     int getBaseClass() override;
-    Feature* getTreeFeature(Random&) override;
-    Feature* getGrassFeature(Random&) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
-    void buildSurfaceAt(Level*, Random&, ChunkPrimer*, int, int, double) override;
+    Feature* getTreeFeature(Random& random) override;
+    Feature* getGrassFeature(Random& random) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
+    void buildSurfaceAt(Level* level, Random& random, ChunkPrimer* primer, int x, int z,
+                        double noise) override;
 
 private:
     EType m_type;

@@ -37,7 +37,7 @@ public:
     void getLightColor() override;
     void markHurt() override;
     void hurt(DamageSource*, float) override;
-    Vec3* getViewVector(float) override;
+    Vec3* getViewVector(float partialTicks) override;
     bool isPickable() override;
     bool isPushable() override;
     void readAdditionalSaveData(CompoundTag*) override;
@@ -45,7 +45,7 @@ public:
     bool isAlive() override;
     void rideTick() override;
     void stopRiding() override;
-    void lerpTo(double, double, double, float, float, int, bool) override;
+    void lerpTo(double x, double y, double z, float yRot, float xRot, int steps, bool) override;
     void handleEntityEvent(unsigned char, int) override;
     void animateHurt() override;
     virtual NonNullList<not_null_ptr<ItemInstance>> getArmorSlots() = 0;
@@ -54,8 +54,8 @@ public:
     Team* getTeam() override;
     void spawnEatParticles(const ItemInstance&, int) override;
     void getYHeadRot() override;
-    void setYHeadRot(float) override;
-    void setYBodyRot(float) override;
+    void setYHeadRot(float yRot) override;
+    void setYBodyRot(float yRot) override;
     void shouldShowName() override;
     void onSyncedDataUpdated(const EntityDataAccessor_Base*) override;
     void setBoundingBox(AABB* box) override;
@@ -147,7 +147,7 @@ public:
     virtual void travel(float, float, float);
     virtual void updateModelAnimation();
     virtual float getSpeed();
-    virtual void setSpeed(float);
+    virtual void setSpeed(float speed);
     virtual void doHurtTarget(std::shared_ptr<Entity>);
     virtual bool isSleeping();
     virtual void tickHeadTurn(float, float);
@@ -155,7 +155,7 @@ public:
     virtual void serverAiStep();
     virtual void pushEntities();
     virtual void doPush(std::shared_ptr<Entity>);
-    virtual void setJumping(bool);
+    virtual void setJumping(bool jumping);
     virtual void take(std::shared_ptr<Entity>, int);
     virtual bool canSee(std::shared_ptr<Entity>);
     virtual float getAttackAnim(float a2);

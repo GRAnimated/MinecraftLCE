@@ -96,7 +96,6 @@ void fui::render(fuiFile* file, float a1, float a2, float a3, float a4, float a5
     file->m_renderNodeStage->render(nullptr, nullptr);
 }
 
-// NON_MATCHING | score: 5 (lower is better)
 void fui::dispatchKeyboardEvent(fuiFile* file, bool state, int c) {
     FJ_FuiNode* node = file->m_renderNodeStage->m_fuiNodeStage;
 
@@ -107,7 +106,6 @@ void fui::dispatchKeyboardEvent(fuiFile* file, bool state, int c) {
 }
 
 // param names guessed
-// NON_MATCHING | score: 5 (lower is better)
 void fui::dispatchMouseMoveEvent(fuiFile* file, float x, float y) {
     FJ_FuiNode* node = file->m_renderNodeStage->m_fuiNodeStage;
 

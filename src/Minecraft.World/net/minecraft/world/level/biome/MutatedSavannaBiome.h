@@ -6,6 +6,7 @@ class MutatedSavannaBiome : public SavannaBiome {
 public:
     MutatedSavannaBiome(EBiomeIDs id, BiomeProperties* properties);
 
-    void buildSurfaceAt(Level*, Random&, ChunkPrimer*, int, int, double) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
+    void buildSurfaceAt(Level* level, Random& random, ChunkPrimer* primer, int x, int z,
+                        double noise) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
 };

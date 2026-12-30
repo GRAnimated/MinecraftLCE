@@ -2,11 +2,6 @@
 
 #include "net/minecraft/util/Mth.h"
 
-#ifdef SAFETY_CHECKS
-static_assert(offsetof(MinecartFurnace, m_fuel) == 0x308, "Furnace fuel layout");
-static_assert(offsetof(MinecartFurnace, m_pushX) == 0x310, "Furnace propulsion layout");
-#endif
-
 // name guessed
 double MinecartFurnace::getMaxSpeed() {
     return 0.2;

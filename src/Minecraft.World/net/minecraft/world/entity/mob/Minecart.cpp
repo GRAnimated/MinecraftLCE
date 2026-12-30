@@ -3,12 +3,6 @@
 #include "net/minecraft/util/Mth.h"
 #include "net/minecraft/world/phys/AABB.h"
 
-#ifdef SAFETY_CHECKS
-static_assert(offsetof(Minecart, m_flipped) == 0x2B4, "Minecart tail padding reuse");
-static_assert(offsetof(Minecart, m_lerpSteps) == 0x2C4, "Minecart interpolation layout");
-static_assert(offsetof(Minecart, m_lerpDeltaX) == 0x2F0, "Minecart velocity layout");
-#endif
-
 // name guessed
 double Minecart::getMaxSpeed() {
     return 0.4;

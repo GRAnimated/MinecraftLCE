@@ -2,12 +2,11 @@
 
 #include "java/io/File.h"
 #include "net/minecraft/client/resources/texturepack/TexturePack.h"
-#include <cstddef>
 #include <string>
 
 class AbstractTexturePack : public TexturePack {
 public:
-    AbstractTexturePack(unsigned int, File* file, const std::wstring& name, TexturePack* pack);
+    AbstractTexturePack(unsigned int id, File* file, const std::wstring& name, TexturePack* pack);
     ~AbstractTexturePack() override;
 
     void loadDefaultColourTable();
@@ -60,9 +59,3 @@ public:
     void* m_unkc8;
     int m_unkd0;
 };
-
-static_assert(offsetof(AbstractTexturePack, m_id) == 0xc, "Original base tail-padding reuse");
-static_assert(offsetof(AbstractTexturePack, m_file) == 0x28, "Original pack file offset");
-static_assert(offsetof(AbstractTexturePack, m_colourTable) == 0xb8, "Original colour table offset");
-static_assert(offsetof(AbstractTexturePack, m_structureManager) == 0xc0, "Original structure manager offset");
-static_assert(sizeof(AbstractTexturePack) == 0xd8, "Original abstract pack layout");

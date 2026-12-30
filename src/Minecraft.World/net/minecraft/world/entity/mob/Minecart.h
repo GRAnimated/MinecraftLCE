@@ -2,14 +2,12 @@
 
 #include "net/minecraft/world/entity/Entity.h"
 
-/** Partial reconstruction. New virtuals follow the original Switch vtable order.
- */
 class Minecart : public Entity {
 public:
     static void staticCtor();
 
-    void setPos(double, double, double) override;
-    void lerpMotion(double, double, double) override;
+    void setPos(double x, double y, double z) override;
+    void lerpMotion(double x, double y, double z) override;
 
     virtual void destroy(DamageSource*);
     virtual double getMaxSpeed();

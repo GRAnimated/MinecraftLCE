@@ -8,7 +8,7 @@ public:
     // name guessed
     ReedsFeature() = default;
     ~ReedsFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 };
 
 ASSERT_SIZEOF(ReedsFeature, 0x10)

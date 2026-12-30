@@ -3,7 +3,6 @@
 #include <cstddef>
 #include <new>
 
-/** Custom allocation tag for partial block layouts; preserves allocation before argument evaluation. */
 template <std::size_t OriginalSize>
 struct BlockBootstrapAllocation {};
 

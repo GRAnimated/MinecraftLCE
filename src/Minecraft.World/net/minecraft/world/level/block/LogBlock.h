@@ -63,7 +63,7 @@ public:
     void onRemove(Level*, const BlockPos&, const BlockState* state) override;
     const BlockState* getStateForPlacement(Level*, const BlockPos&, const Direction*, float, float, float,
                                            int, std::shared_ptr<LivingEntity>) override;
-    unsigned int getDescriptionId(int) override;
+    unsigned int getDescriptionId(int data) override;
     void registerIcons(IconRegister*) override;
     TextureAtlasSprite* getTypeTexture(const BlockState* state) override;
     TextureAtlasSprite* getTopTexture(const BlockState* state) override;

@@ -9,6 +9,6 @@ class DataFixerUpper;
 class DataFixers {
 public:
     static DataFixerUpper* createFixerUpper();
-    static CompoundTag* updateItem(DataFixer*, CompoundTag*, int version, const std::wstring& key);
-    static CompoundTag* updateItems(DataFixer*, CompoundTag*, int version, const std::wstring& key);
+    static CompoundTag* updateItem(DataFixer* fixer, CompoundTag* tag, int version, const std::wstring& key);
+    static CompoundTag* updateItems(DataFixer* fixer, CompoundTag* tag, int version, const std::wstring& key);
 };

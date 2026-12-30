@@ -5,7 +5,7 @@
 
 class ParticleType {
 public:
-    ParticleType(const std::string, ePARTICLE_TYPE, bool, int);
+    ParticleType(std::string name, ePARTICLE_TYPE id, bool unk1, int unk2);
 
     static void staticCtor();
 

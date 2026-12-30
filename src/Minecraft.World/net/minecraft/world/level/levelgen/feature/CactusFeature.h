@@ -8,7 +8,7 @@ public:
     // name guessed
     CactusFeature() = default;
     ~CactusFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 };
 
 ASSERT_SIZEOF(CactusFeature, 0x10)

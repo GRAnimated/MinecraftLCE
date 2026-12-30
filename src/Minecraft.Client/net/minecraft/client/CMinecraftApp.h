@@ -17,6 +17,7 @@ enum eFileExtensionType {};
 enum eTMSFileType {};
 enum eTPDFileType {};
 enum eXuiAction {};
+class ArchiveFile;
 class GameRuleDefinition;
 class LevelChunk;
 class PlayerUID;
@@ -62,8 +63,8 @@ public:
     LevelGenerationOptions* getLevelGenerationOptions();
     void loadMediaArchive();
     void initTime();
-    arrayWithLength<uchar> getArchiveFile(const std::wstring&, bool);
-    bool hasArchiveFile(const std::wstring&, bool);
+    arrayWithLength<uchar> getArchiveFile(const std::wstring& name, bool baseOnly);
+    bool hasArchiveFile(const std::wstring& name, bool baseOnly);
     void InitialiseTips();
     void InitGameSettings();
     LevelRuleset* getGameRuleDefinitions();
@@ -71,7 +72,7 @@ public:
     bool IsAppPaused();
     void SetAction(int, eXuiAction, void*);
     void setLevelGenerationOptions(LevelGenerationOptions* options);
-    // name guessed: records a unique (type, x, z) generation marker.
+    // name guessed
     void addGeneratedFeature(int type, int x, int z);
     void SetGameHostOption(eGameHostOption option, unsigned int value);
 
@@ -97,6 +98,8 @@ public:
     char m_padding3;
     char m_padding4;
     bool m_changingSessionType;
+    char m_padding5[0x38];
+    ArchiveFile* m_mediaArchive;  // name guessed
 };
 
 class CConsoleMinecraftApp : public CMinecraftApp {

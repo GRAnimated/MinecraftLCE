@@ -4,18 +4,17 @@
 #include <string>
 #include <vector>
 
-/** Additional formatting overload supplied by the Switch runtime.
- */
 namespace std {
 inline namespace __1 {
 wstring to_wstring(bool);
 }
 }  // namespace std
 
-std::wstring replaceAll(const std::wstring&, const std::wstring&, const std::wstring&);
+std::wstring replaceAll(const std::wstring& input, const std::wstring& from, const std::wstring& to);
 
-std::vector<std::wstring>& split(const std::wstring&, wchar_t, std::vector<std::wstring>&);
-std::vector<std::wstring> split(const std::wstring&, wchar_t);
+std::vector<std::wstring>& split(const std::wstring& text, wchar_t delimiter,
+                                 std::vector<std::wstring>& output);
+std::vector<std::wstring> split(const std::wstring& text, wchar_t delimiter);
 
 template <typename T>
 T _fromString(const std::wstring& text) {

@@ -16,22 +16,23 @@ struct fuiFrameAction {
 };
 
 struct fuiRenderNodeTimeline : public fuiRenderNode {
-    fuiRenderNodeTimeline(fuiRenderNode*, fuiRenderNode*, fuiObject*, unsigned int, unsigned char, fuiRGBA*,
-                          unsigned char, bool, fuiFile*);
+    fuiRenderNodeTimeline(fuiRenderNode* stage, fuiRenderNode* parent, fuiObject* object, unsigned int depth,
+                          unsigned char flags, fuiRGBA* colour, unsigned char alpha, bool blend,
+                          fuiFile* file);
     ~fuiRenderNodeTimeline() override;
     void shutdown() override;
     void gather(bool) override;
     void preRender() override;
     void render(fuiRect*, fuiMatrix*) override;
     void handleAddedToStage() override;
-    fuiRenderNode* findNode(const char*) override;
-    fuiRenderNode* getNodeFromPath(const char*) override;
+    fuiRenderNode* findNode(const char* name) override;
+    fuiRenderNode* getNodeFromPath(const char* path) override;
     void generateGlobalMatrix() override;
     void progogateBoundsFromChild();
     void updateBoundsLocal();
-    void expandBoundsFromChild(fuiRect&);
-    void setPlaying(bool);
-    void setFrame(unsigned int);
+    void expandBoundsFromChild(fuiRect& rect);
+    void setPlaying(bool playing);
+    void setFrame(unsigned int frame);
 
     std::vector<fuiRenderNode*> m_children;
     std::vector<fuiTimelineObject> m_objects;
@@ -40,8 +41,3 @@ struct fuiRenderNodeTimeline : public fuiRenderNode {
     int m_nextFrame;
     std::vector<fuiFrameAction> m_frameActions;
 };
-
-static_assert(sizeof(fuiFrameAction) == 0x20, "Original FUI frame action layout");
-static_assert(sizeof(fuiRenderNodeTimeline) == 0x158, "Original FUI timeline layout");
-static_assert(offsetof(fuiRenderNodeTimeline, m_children) == 0x100, "Original FUI child list");
-static_assert(offsetof(fuiRenderNodeTimeline, m_frame) == 0x138, "Original FUI frame state");

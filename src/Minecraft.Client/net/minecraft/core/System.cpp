@@ -2,10 +2,17 @@
 
 #include <cstdint>
 
-#include <nn/os.h>
+#include <nn/os/os_Mutex.h>
 #include <nn/time.h>
 
-#include "nn/os/os_Mutex.h"
+namespace nn::os {
+struct Tick {
+    std::int64_t value;
+};
+
+Tick GetSystemTick();
+TimeSpan ConvertToTimeSpan(Tick tick);
+}  // namespace nn::os
 
 void InitializeCriticalSection(nn::os::MutexType* mutex) {
     nn::os::InitializeMutex(mutex, 1, 0);
@@ -67,11 +74,6 @@ void System::ReverseCHAR16A(char16_t* str, int len) {
         System::ReverseUSHORT(reinterpret_cast<unsigned short*>(str + i));
 }
 
-/** The bundled SDK header aliases Tick to u64. Bind the ABI-compatible
- * eight-byte argument to the real SDK import's value-class mangled name.
- */
-extern nn::TimeSpan convertSystemTick(nn::os::Tick) asm("_ZN2nn2os17ConvertToTimeSpanENS0_4TickE");
-
 long System::currentRealTimeMillis() {
     nn::time::PosixTime t;
     nn::time::StandardUserSystemClock::GetCurrentTime(&t);
@@ -82,15 +84,16 @@ long System::currentUnixEpochTimeSeconds() {
     return currentRealTimeMillis() / 1000;
 }
 
+// NON_MATCHING | score: 2930 (lower is better)
 long System::processTime(ETimeGranularity granularity) {
-    const nn::os::Tick tick = nn::os::GetSystemTick();
+    nn::os::Tick tick = nn::os::GetSystemTick();
     switch (granularity) {
     case NANOSECONDS:
-        return convertSystemTick(tick).nanoseconds;
+        return nn::os::ConvertToTimeSpan(tick).nanoseconds;
     case MICROSECONDS:
-        return static_cast<long>(convertSystemTick(tick).nanoseconds) / 1000;
+        return static_cast<long>(nn::os::ConvertToTimeSpan(tick).nanoseconds) / 1000;
     case MILLISECONDS:
-        return static_cast<long>(convertSystemTick(tick).nanoseconds) / 1000000;
+        return static_cast<long>(nn::os::ConvertToTimeSpan(tick).nanoseconds) / 1000000;
     default:
         return 0;
     }
@@ -109,8 +112,6 @@ long System::processTimeInNanoSecs() {
     return processTime(NANOSECONDS);
 }
 
-/** This is the original position-dependent LCE hash, including 32-bit wraparound.
- */
 // NON_MATCHING | score: 605 (lower is better)
 size_t javaStringHashCode(const std::wstring& value) {
     std::uint32_t length = static_cast<std::uint32_t>(value.size());

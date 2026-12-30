@@ -21,11 +21,10 @@ void BirchFeature::staticCtor() {
                  ->setValue(LeafBlock::CHECK_DECAY, false);
 }
 
-// name guessed
 BirchFeature::BirchFeature(bool update, bool superBirch)
     : AbstractTreeFeature(update, 5, TRUNK, LEAVES, false), m_superBirch(superBirch) {}
 
-// name guessed
+// NON_MATCHING | score: 100 (lower is better)
 bool BirchFeature::place(Level* level, Random& random, const BlockPos& pos) {
     PIXBeginNamedEvent(0, "BirchFeature::place");
     int height = random.nextInt(3) + m_minHeight;
@@ -46,8 +45,7 @@ bool BirchFeature::place(Level* level, Random& random, const BlockPos& pos) {
                 if (y >= 0 && y < 256) {
                     cursor.set(x, y, z);
                     Block* block = level->getBlockState(cursor)->getBlock();
-                    // The original call passes the block as the unused receiver as well.
-                    free = reinterpret_cast<AbstractTreeFeature*>(block)->isFree(block);
+                    free = isFree(block);
                 } else {
                     free = false;
                 }

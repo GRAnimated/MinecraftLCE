@@ -8,9 +8,9 @@ class Block;
 class HugeMushroomFeature : public Feature {
 public:
     HugeMushroomFeature();
-    HugeMushroomFeature(Block*);
+    HugeMushroomFeature(Block* type);
     ~HugeMushroomFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
     Block* m_type;

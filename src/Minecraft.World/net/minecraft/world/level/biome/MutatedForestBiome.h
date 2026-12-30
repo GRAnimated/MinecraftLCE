@@ -6,5 +6,5 @@ class MutatedForestBiome : public ForestBiome {
 public:
     MutatedForestBiome(EBiomeIDs id, BiomeProperties* properties);
 
-    Feature* getTreeFeature(Random&) override;
+    Feature* getTreeFeature(Random& random) override;
 };

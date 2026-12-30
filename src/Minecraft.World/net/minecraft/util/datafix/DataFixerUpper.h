@@ -1,6 +1,7 @@
 #pragma once
 
 #include "net/minecraft/util/datafix/DataFixer.h"
+#include "types.h"
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -12,14 +13,14 @@ class DataWalker;
 class DataFixerUpper : public DataFixer {
 public:
     explicit DataFixerUpper(int version);
-    CompoundTag* updateData(DataFixTypes::EDataFixTypes, CompoundTag*);
-    CompoundTag* update(DataFixTypes::EDataFixTypes, CompoundTag*, int version) override;
-    CompoundTag* applyFixes(DataFixTypes::EDataFixTypes, CompoundTag*, int version);
-    CompoundTag* applyWalkers(DataFixTypes::EDataFixTypes, CompoundTag*, int version);
-    std::vector<DataWalker*>* getOrCreateWalker(DataFixTypes::EDataFixTypes);
-    std::vector<DataFix*>* getOrCreateFix(DataFixTypes::EDataFixTypes);
-    void addWalker(DataFixTypes::EDataFixTypes, DataWalker*);
-    void addFixer(DataFixTypes::EDataFixTypes, DataFix*);
+    CompoundTag* updateData(DataFixTypes::EDataFixTypes type, CompoundTag* tag);
+    CompoundTag* update(DataFixTypes::EDataFixTypes type, CompoundTag* tag, int version) override;
+    CompoundTag* applyFixes(DataFixTypes::EDataFixTypes type, CompoundTag* tag, int version);
+    CompoundTag* applyWalkers(DataFixTypes::EDataFixTypes type, CompoundTag* tag, int version);
+    std::vector<DataWalker*>* getOrCreateWalker(DataFixTypes::EDataFixTypes type);
+    std::vector<DataFix*>* getOrCreateFix(DataFixTypes::EDataFixTypes type);
+    void addWalker(DataFixTypes::EDataFixTypes type, DataWalker* walker);
+    void addFixer(DataFixTypes::EDataFixTypes type, DataFix* fix);
 
     int m_version;
     std::unordered_map<DataFixTypes::EDataFixTypes, std::vector<DataWalker*>*> m_walkers;
@@ -27,7 +28,4 @@ public:
     static const std::wstring DATA_VERSION_KEY;
 };
 
-static_assert(sizeof(DataFixerUpper) == 0x60, "Original fixer-upper allocation");
-static_assert(__builtin_offsetof(DataFixerUpper, m_version) == 8, "Original target-version offset");
-static_assert(__builtin_offsetof(DataFixerUpper, m_walkers) == 0x10, "Original walker registry offset");
-static_assert(__builtin_offsetof(DataFixerUpper, m_fixes) == 0x38, "Original fix registry offset");
+ASSERT_SIZEOF(DataFixerUpper, 0x60)

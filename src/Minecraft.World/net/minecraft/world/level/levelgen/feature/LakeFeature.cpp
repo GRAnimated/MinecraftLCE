@@ -52,7 +52,6 @@ bool LakeFeature::place(Level* level, Random& random, const BlockPos& pos) {
         }
     }
 
-    // Validate the complete boundary before the first world write.
     for (int x = 0; x < 16; ++x) {
         for (int z = 0; z < 16; ++z) {
             for (int y = 0; y < 8; ++y) {
@@ -92,7 +91,6 @@ bool LakeFeature::place(Level* level, Random& random, const BlockPos& pos) {
                     BlockPos below = origin.offset(x, y - 1, z);
                     if (level->getBlockState(below)->getBlock() == Blocks::DIRT
                         && level->getBrightness(LightLayer::SKY, origin.offset(x, y, z)) > 0) {
-                        // The field at 0x58 is the biome's top-block ID, not its biome ID.
                         Block* top
                             = level->getBiome(below)->m_grass.m_id == 110 ? Blocks::MYCELIUM : Blocks::GRASS;
                         level->setBlock(below, top->defaultBlockState(), 2, false);

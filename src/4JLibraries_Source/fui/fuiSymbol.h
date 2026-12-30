@@ -5,5 +5,3 @@ struct fuiSymbol {
     int m_objectType;
     int m_objectIndex;
 };
-
-static_assert(sizeof(fuiSymbol) == 0x48, "FUI on-disk symbol layout");

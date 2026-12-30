@@ -37,7 +37,6 @@ HitResult* AABB::clip(Vec3* start, Vec3* end) const {
         closest = candidate;
         face = Direction::SOUTH;
     }
-    // Strict distance comparison preserves the earlier face at edges and corners.
     return closest ? new HitResult(closest, face) : nullptr;
 }
 
@@ -68,7 +67,6 @@ bool AABB::isClosest(Vec3* start, Vec3* closest, Vec3* candidate) const {
 
 // name guessed
 bool AABB::containsYZ(Vec3* hit) const {
-    // Ordered bounds checks reject NaNs, as do the original b.ge/b.ls branches.
     if (!hit || !(hit->m_y >= m_inY) || !(hit->m_y <= m_axY) || !(hit->m_z >= m_inZ))
         return false;
     return hit->m_z <= m_axZ;
@@ -274,13 +272,11 @@ AABB* AABB::contract(double x, double y, double z) {
 }
 
 bool AABB::contains(const BlockPos& pos) const {
-    // The original delegates to the non-const vector overload, which only reads this box.
     return const_cast<AABB*>(this)->contains(Vec3::newTemp(pos.getX(), pos.getY(), pos.getZ()));
 }
 
 // name guessed
 void AABB::correctMinMax() {
-    // Copy all endpoints before writing through the references returned by minmax.
     const auto x = std::minmax(m_inX, m_axX);
     const double x0 = x.first;
     const auto y = std::minmax(m_inY, m_axY);
@@ -330,7 +326,6 @@ bool AABB::intersects(const AABB* rhs) const {
 
 bool AABB::intersects(double oMinX, double oMinY, double oMinZ, double oMaxX, double oMaxY,
                       double oMaxZ) const {
-    // Ordered comparisons reject NaNs, as do the original ARM64 branches.
     if (!(m_inX < oMaxX))
         return false;
     if (!(m_axX > oMinX))

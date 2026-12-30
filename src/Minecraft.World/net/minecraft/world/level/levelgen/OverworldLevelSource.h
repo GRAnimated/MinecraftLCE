@@ -38,17 +38,19 @@ public:
     LevelChunk* createChunk(int, int) override;
     void postProcess(int, int) override;
     bool postProcessLoadedChunk(LevelChunk*, int, int) override;
-    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory*, const BlockPos&) override;
+    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory* category, const BlockPos& pos) override;
     BlockPos* findNearestMapFeature(Level*, const std::wstring&, const BlockPos&, bool) override;
     void recreateLogicStructuresForChunk(LevelChunk*, int, int) override;
-    bool isPosInFeature(Level*, const std::wstring&, const BlockPos&) override;
+    bool isPosInFeature(Level* level, const std::wstring& featureName, const BlockPos& pos) override;
     void lightChunk(LevelChunk*) override;
-    void prepareHeights(int, int, ChunkPrimer*) override;
+    void prepareHeights(int chunkX, int chunkZ, ChunkPrimer* primer) override;
 
-    void getHeights(int, int, int, arrayWithLength<Biome*>&, arrayWithLength<double>&);
-    void buildSurfaces(int, int, ChunkPrimer*, arrayWithLength<Biome*>);
+    void getHeights(int posX, int posY, int posZ, arrayWithLength<Biome*>& biomes,
+                    arrayWithLength<double>& heightmap);
+    void buildSurfaces(int chunkX, int chunkZ, ChunkPrimer* primer, arrayWithLength<Biome*> biomes);
     float getHeightFalloff(int x, int z, int* height);
-    static int distanceToEdge(float, int, int x, int z, int size);  // made up name
+    // name guessed
+    static int distanceToEdge(float a, int, int x, int z, int size);
 
     Random m_random;
     Random m_random2;

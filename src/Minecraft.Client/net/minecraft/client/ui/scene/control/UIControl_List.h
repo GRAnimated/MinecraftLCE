@@ -16,7 +16,7 @@ public:
     UIControl_List();
     ~UIControl_List();
 
-    bool setupControl(UIScene*, fuiRenderNode*, const std::string&) override;
+    bool setupControl(UIScene* scene, fuiRenderNode* node, const std::string& name) override;
     void UpdateControl() override;
     void tick() override;
     void ReInit() override;

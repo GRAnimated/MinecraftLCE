@@ -7,9 +7,9 @@ class Bush;
 
 class BushFeature : public Feature {
 public:
-    BushFeature(Bush*);
+    BushFeature(Bush* bush);
     ~BushFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
     Bush* m_bush;

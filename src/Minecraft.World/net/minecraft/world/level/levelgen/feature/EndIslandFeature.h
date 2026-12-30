@@ -6,5 +6,5 @@ class EndIslandFeature : public Feature {
 public:
     EndIslandFeature();
     ~EndIslandFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 };

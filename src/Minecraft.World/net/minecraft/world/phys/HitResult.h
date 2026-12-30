@@ -10,8 +10,8 @@ class Entity;
 class HitResult {
 public:
     ~HitResult();
-    HitResult(Vec3*, const Direction*);
-    HitResult(Vec3*, const Direction*, const BlockPos&);
+    HitResult(Vec3* hit, const Direction* direction);
+    HitResult(Vec3* hit, const Direction* direction, const BlockPos& pos);
     HitResult(std::shared_ptr<Entity> entity);
 
     const BlockPos& getBlockPos() const;

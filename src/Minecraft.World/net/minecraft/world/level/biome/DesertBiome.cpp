@@ -9,21 +9,17 @@
 #include "net/minecraft/world/level/levelgen/feature/DesertWellFeature.h"
 #include "net/minecraft/world/level/levelgen/feature/FossilFeature.h"
 
-// name guessed
 DesertBiome::DesertBiome(EBiomeIDs id, BiomeProperties* properties) : Biome(id, properties) {
     m_passiveMobs.clear();
     m_passiveMobs.push_back(new MobSpawnerData(eRabbit, 4, 2, 3));
     m_chickens.clear();
     m_fieldD8.clear();
-    m_grass
-        = LegacyBlockData(12, Blocks::SAND->convertBlockStateToLegacyData(Blocks::SAND->defaultBlockState()));
-    m_dirt
-        = LegacyBlockData(12, Blocks::SAND->convertBlockStateToLegacyData(Blocks::SAND->defaultBlockState()));
+    m_grass = BlockPair(12, Blocks::SAND->convertBlockStateToLegacyData(Blocks::SAND->defaultBlockState()));
+    m_dirt = BlockPair(12, Blocks::SAND->convertBlockStateToLegacyData(Blocks::SAND->defaultBlockState()));
     m_biomeDecorator->m_treeCount = -999;
     m_biomeDecorator->m_deadBushCount = 2;
     m_biomeDecorator->m_reedCount = 50;
     m_biomeDecorator->m_cactusCount = 10;
-    // The original advances after erasure, skipping the entry shifted into this slot.
     for (auto it = m_hostileMobs.begin(); it != m_hostileMobs.end(); ++it) {
         MobSpawnerData* mob = *it;
         if (mob->m_instanceType == eZombie || mob->m_instanceType == eZombieVillager) {
@@ -36,12 +32,10 @@ DesertBiome::DesertBiome(EBiomeIDs id, BiomeProperties* properties) : Biome(id, 
     m_hostileMobs.push_back(new MobSpawnerData(eHusk, 80, 4, 4));
 }
 
-// name guessed
 int DesertBiome::getBaseClass() {
     return _DESERT;
 }
 
-// name guessed
 // NON_MATCHING | score: 100 (lower is better)
 void DesertBiome::decorate(Level* level, Random& random, const BlockPos& pos) {
     Biome::decorate(level, random, pos);

@@ -3,10 +3,12 @@
 #include "net/minecraft/core/StringRepresentable.h"
 #include "net/minecraft/world/ArrayWithLength.h"
 #include "net/minecraft/world/level/block/state/properties/AbstractProperty.h"
+#include "types.h"
 #include <string>
 #include <unordered_map>
 #include <vector>
 
+class Random;
 class Vec3i;
 
 class Direction : public StringRepresentable {
@@ -20,7 +22,7 @@ public:
 
         bool apply(const Direction*) const override;
 
-        const Direction* getRandomDirection(Random&);
+        const Direction* getRandomDirection(Random& random);
         arrayWithLength<const Direction*> iterator();
     };
     class AxisDirection {
@@ -104,5 +106,5 @@ private:
     int m_z;
 };
 
-static_assert(sizeof(Direction::Axis) == 0x38, "Direction::Axis Switch layout");
-static_assert(sizeof(Direction) == 0x58, "Direction Switch layout");
+ASSERT_SIZEOF(Direction::Axis, 0x38)
+ASSERT_SIZEOF(Direction, 0x58)

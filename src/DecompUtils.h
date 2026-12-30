@@ -1,32 +1,28 @@
 #pragma once
 
 #include <arm_neon.h>
-#include <cmath>
-
-// this can be depracated if musl is fixed
 
 inline __attribute__((__always_inline__)) float decomp_fmax1(float x, float y) {
-    __asm__("fmax %s0, %s1, %s2" : "=w"(x) : "w"(x), "w"(y));
-    return x;
+    float32x2_t values = {x, y};
+    return vpmaxs_f32(values);
 }
 
 inline __attribute__((__always_inline__)) float decomp_fmax(float x, float y) {
-    __asm__("fmaxnm %s0, %s1, %s2" : "=w"(x) : "w"(x), "w"(y));
-    return x;
+    return __builtin_fmaxf(x, y);
 }
 
 inline __attribute__((__always_inline__)) float decomp_fminf(float x, float y) {
-    __asm__("fminnm %s0, %s1, %s2" : "=w"(x) : "w"(x), "w"(y));
-    return x;
+    return __builtin_fminf(x, y);
 }
 
-/** Custom instruction helpers: AArch64 fmax/fmin propagate NaNs, unlike the C math functions. */
 inline __attribute__((__always_inline__)) double decomp_fmax64(double x, double y) {
-    __asm__("fmax %d0, %d1, %d2" : "=w"(x) : "w"(x), "w"(y));
-    return x;
+    float64x1_t a = {x};
+    float64x1_t b = {y};
+    return vget_lane_f64(vmax_f64(a, b), 0);
 }
 
 inline __attribute__((__always_inline__)) double decomp_fmin64(double x, double y) {
-    __asm__("fmin %d0, %d1, %d2" : "=w"(x) : "w"(x), "w"(y));
-    return x;
+    float64x1_t a = {x};
+    float64x1_t b = {y};
+    return vget_lane_f64(vmin_f64(a, b), 0);
 }

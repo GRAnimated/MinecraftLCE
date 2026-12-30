@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include "net/minecraft/world/level/levelgen/feature/Feature.h"
 
 class AABB;
@@ -27,10 +29,10 @@ public:
 
     SpikeFeature();
     ~SpikeFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
-    void setSpike(EndSpike*);
-    void setCrystalInvulnerable(bool);
-    void setCrystalBeamTarget(const BlockPos&);
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
+    void setSpike(EndSpike* spike);
+    void setCrystalInvulnerable(bool invulnerable);
+    void setCrystalBeamTarget(const BlockPos& target);
 
 private:
     bool m_crystalInvulnerable;
@@ -38,5 +40,5 @@ private:
     BlockPos* m_beamTarget;
 };
 
-static_assert(sizeof(SpikeFeature::EndSpike) == 0x20, "EndSpike ABI");
-static_assert(sizeof(SpikeFeature) == 0x20, "SpikeFeature ABI");
+ASSERT_SIZEOF(SpikeFeature::EndSpike, 0x20)
+ASSERT_SIZEOF(SpikeFeature, 0x20)

@@ -10,14 +10,14 @@ class ItemInstance;
 
 class DataInputStream : public InputStream, public DataInput {
 public:
-    DataInputStream(InputStream*);
+    DataInputStream(InputStream* stream);
     virtual ~DataInputStream();
 
     int read() override;
-    int read(arrayWithLength<unsigned char>) override;
-    int read(arrayWithLength<unsigned char>, unsigned int, unsigned int) override;
+    int read(arrayWithLength<unsigned char> array) override;
+    int read(arrayWithLength<unsigned char> array, unsigned int start, unsigned int length) override;
     void close() override;
-    long long skip(long long) override;
+    long long skip(long long amount) override;
 
     bool readBoolean() override;
     unsigned char readByte() override;
@@ -25,9 +25,9 @@ public:
     int readUnsignedShort() override;
     wchar_t readChar() override;
     // todo: wrong order likely, need to maintain matching tho
-    bool readBytes(arrayWithLength<unsigned char>) override;
-    bool readFully(arrayWithLength<unsigned char>) override;
-    bool readFully(arrayWithLength<char>) override;
+    bool readBytes(arrayWithLength<unsigned char> array) override;
+    bool readFully(arrayWithLength<unsigned char> array) override;
+    bool readFully(arrayWithLength<char> array) override;
     double readDouble() override;
     float readFloat() override;
     int readInt() override;
@@ -36,7 +36,7 @@ public:
     std::wstring readUTF() override;
     int readUTFChar() override;
     PlayerUID readPlayerUID() override;
-    void skipBytes(long long) override;
+    void skipBytes(long long amount) override;
 
     int readVarInt();
     long readVarLong();

@@ -7,7 +7,7 @@ class IcePatchFeature : public Feature {
 public:
     IcePatchFeature(int radius);
     ~IcePatchFeature() override;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 
 private:
     Block* m_block;

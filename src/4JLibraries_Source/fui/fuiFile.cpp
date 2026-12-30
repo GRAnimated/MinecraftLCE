@@ -60,7 +60,6 @@ void fuiFile::setIndex(int index) {
     this->m_header.m_index = index;
 }
 
-/** Reads fourteen serialized tables followed by encoded images; excludes runtime pointers. */
 // NON_MATCHING | score: 8880 (lower is better)
 bool fuiFile::load(arrayWithLength<uchar> bytes, int resolution) {
     std::memcpy(&m_header, bytes.m_data, 0x98);
@@ -75,7 +74,6 @@ bool fuiFile::load(arrayWithLength<uchar> bytes, int resolution) {
     m_field9C = resolution;
     uint64_t cursor = reinterpret_cast<uint64_t>(m_field138);
     auto take = [&cursor](int count, size_t stride) -> void* {
-        // The original helper treats its third argument as an integer stride.
         return reinterpret_cast<void*>(
             fuiFile::addDataRegion(0, count, reinterpret_cast<unsigned char**>(stride), &cursor));
     };
@@ -87,7 +85,6 @@ bool fuiFile::load(arrayWithLength<uchar> bytes, int resolution) {
     m_data.m_timelineFrame = static_cast<fuiTimelineFrame*>(take(m_header.m_timelineFrameCount, 0x48));
     m_data.m_timelineEvent = static_cast<fuiTimelineEvent*>(take(m_header.m_timelineEventCount, 0x48));
     if (!m_header.m_signature[0]) {
-        // 0x7100489ff8: v0 -> v1 only changes the fourth event byte to one.
         for (int i = 0; i < m_header.m_timelineEventCount; ++i)
             m_data.m_timelineEvent[i].m_flags = 1;
     }
@@ -104,7 +101,6 @@ bool fuiFile::load(arrayWithLength<uchar> bytes, int resolution) {
     return true;
 }
 
-/** Returns true while serialized references remain unresolved. */
 // NON_MATCHING | score: 5485 (lower is better)
 bool fuiFile::resolveReferences(fuiFile* imported) {
     if (!m_data.m_fuiReference)
@@ -129,7 +125,6 @@ bool fuiFile::resolveReferences(fuiFile* imported) {
     return unresolved;
 }
 
-/** Releases the render tree, managed textures and serialized tables, in that order. */
 // NON_MATCHING | score: 2405 (lower is better)
 fuiFile::~fuiFile() {
     delete m_renderNodeStage;

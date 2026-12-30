@@ -1,6 +1,7 @@
 #pragma once
 
 #include "net/minecraft/resources/ResourceLocation.h"
+#include "types.h"
 #include <string>
 
 class SoundEvent {
@@ -12,11 +13,8 @@ public:
 
     static MappedRegistry<ResourceLocation, const SoundEvent*> Registry;
     static int NEXT_ID;
-    static SoundEvent* registerEvent(SoundEvent*);
+    static SoundEvent* registerEvent(SoundEvent* event);
 
-    /** The default overload takes its string by value: registerSound copies the
-     * caller's string before entering the original constructor.
-     */
     SoundEvent(std::wstring name, float range);
     SoundEvent(std::wstring name, float range, int flags);
     std::wstring getName();
@@ -29,3 +27,5 @@ public:
     float m_range;
     int m_flags;
 };
+
+ASSERT_SIZEOF(SoundEvent, 0x28)

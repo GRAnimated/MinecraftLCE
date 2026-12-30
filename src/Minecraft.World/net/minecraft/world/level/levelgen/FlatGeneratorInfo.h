@@ -1,9 +1,11 @@
 #pragma once
 
-#include "net/minecraft/world/level/levelgen/FlatLayerInfo.h"
+#include <memory>
 #include <vector>
 
 class SuperflatConfig;
+class FlatLayerInfo;
+class BlockState;
 class LargeCaveFeature;
 class CanyonFeature;
 class StructureFeature;
@@ -31,11 +33,11 @@ public:
     bool hasDungeons();
     LakeFeature* getLakes();
     LakeFeature* getLavaLakes();
-    void getLayers(const BlockState**);
-    void getLayers(std::vector<FlatLayerInfo>&);
+    void getLayers(const BlockState* (&)[256]) const;
+    void getLayers(std::vector<FlatLayerInfo>&) const;
 
 private:
-    char m_storage[0x20];
+    bool _0;
+    SuperflatConfig* _8;
+    std::shared_ptr<SuperflatConfig> _10;
 };
-
-static_assert(sizeof(FlatGeneratorInfo) == 0x20, "FlatGeneratorInfo ABI");

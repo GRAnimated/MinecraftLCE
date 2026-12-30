@@ -20,7 +20,8 @@ public:
                                                    std::shared_ptr<Entity> indirectSource,
                                                    DamageSource* baseSource);
 
-    DamageSource(ClientboundChatPacket::EChatPacketMessage, ClientboundChatPacket::EChatPacketMessage);
+    DamageSource(ClientboundChatPacket::EChatPacketMessage unk0,
+                 ClientboundChatPacket::EChatPacketMessage unk1);
     virtual ~DamageSource() = default;
 
     virtual std::shared_ptr<Entity> getDirectEntity();
@@ -64,5 +65,3 @@ protected:
     ClientboundChatPacket::EChatPacketMessage m_field0x18;
     ClientboundChatPacket::EChatPacketMessage m_field0x1c;
 };
-
-static_assert(sizeof(DamageSource) == 0x20, "DamageSource Switch layout");

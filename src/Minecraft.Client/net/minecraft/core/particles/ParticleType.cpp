@@ -1,4 +1,4 @@
-#include "net/minecraft/client/particle/ParticleType.h"
+#include "net/minecraft/core/particles/ParticleType.h"
 
 #include "net/minecraft/client/particle/ParticleTypes.h"
 #include "net/minecraft/world/level/LevelListener.h"
@@ -21,7 +21,7 @@ ParticleType* ParticleTypes::SPELL = new ParticleType("spell", ePARTICLE_TYPE_Sp
 ParticleType* ParticleTypes::INSTANT_SPELL
     = new ParticleType("instantSpell", ePARTICLE_TYPE_InstantSpell, false, 0);
 
-ParticleType::ParticleType(const std::string name, ePARTICLE_TYPE id, bool unk1, int unk2) {
+ParticleType::ParticleType(std::string name, ePARTICLE_TYPE id, bool unk1, int unk2) {
     this->m_name = name;
     this->m_id = id;
     this->m_unk1 = unk1;

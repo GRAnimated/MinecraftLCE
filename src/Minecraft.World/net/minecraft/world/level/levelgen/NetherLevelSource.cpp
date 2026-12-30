@@ -23,19 +23,17 @@
 #include "net/minecraft/world/level/storage/LevelData.h"
 #include <cmath>
 
-class FjNetherrackBlockPred : public Predicate<const Biome::LegacyBlockData&> {
+class FjNetherrackBlockPred : public Predicate<const Biome::BlockPair&> {
 public:
-    bool apply(const Biome::LegacyBlockData&) const override;
+    bool apply(const Biome::BlockPair&) const override;
     ~FjNetherrackBlockPred() override;
 };
 
-// name guessed
 // NON_MATCHING | score: 1525 (lower is better)
-bool FjNetherrackBlockPred::apply(const Biome::LegacyBlockData& block) const {
+bool FjNetherrackBlockPred::apply(const Biome::BlockPair& block) const {
     static int id = Block::getId(Blocks::NETHERRACK);
     return block.m_id == id;
 }
-// name guessed
 // NON_MATCHING | score: 200 (lower is better)
 FjNetherrackBlockPred::~FjNetherrackBlockPred() {}
 const std::wstring NetherLevelSource::FORTRESS_NAME = L"Fortress";  // name guessed
@@ -91,7 +89,6 @@ NetherLevelSource::~NetherLevelSource() {
     delete m_caves;
 }
 
-// name guessed
 arrayWithLength<double> NetherLevelSource::getHeights(arrayWithLength<double> output, int x, int y, int z,
                                                       int sizeX, int sizeY, int sizeZ) {
     if (!output.m_data)
@@ -315,7 +312,6 @@ void NetherLevelSource::postProcess(int x, int z) {
     m_populationRandom.setSeed(m_level->getSeed());
     long long a = m_populationRandom.nextLong() / 2 * 2 + 1;
     long long b = m_populationRandom.nextLong() / 2 * 2 + 1;
-    // Both original multipliers use Z; retain that Switch population behavior.
     m_populationRandom.setSeed(
         (static_cast<unsigned long long>(z) * a + static_cast<unsigned long long>(z) * b)
         ^ m_level->getSeed());
@@ -388,10 +384,10 @@ std::vector<Biome::MobSpawnerData*>* NetherLevelSource::getMobsAt(MobCategory* c
                                                                   const BlockPos& pos) {
     if (category == MobCategory::MONSTER) {
         if (m_fortress->isInsideFeature(pos))
-            return m_fortress->getSpawnList();
+            return m_fortress->getBridgeEnemies();
         if (m_fortress->isInsideBoundingFeature(m_level, pos)
             && m_level->getBlockState(pos.below())->getBlock() == Blocks::NETHER_BRICK)
-            return m_fortress->getSpawnList();
+            return m_fortress->getBridgeEnemies();
     }
     return m_level->getBiome(pos)->getMobs(category);
 }

@@ -11,10 +11,10 @@ public:
     ~FileInputStream() override;
 
     int read() override;
-    int read(arrayWithLength<unsigned char>) override;
-    int read(arrayWithLength<unsigned char>, unsigned int, unsigned int) override;
+    int read(arrayWithLength<unsigned char> bytes) override;
+    int read(arrayWithLength<unsigned char> bytes, unsigned int offset, unsigned int length) override;
     void close() override;
-    long long skip(long long) override;
+    long long skip(long long amount) override;
     unsigned int filesize();
 
     FileInputStream(const FileInputStream&) = delete;

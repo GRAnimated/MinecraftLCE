@@ -89,7 +89,6 @@ bool Item::canBeDepleted() {
     return this->m_maxDamage > 0 && (!this->m_stackedByData || this->m_maxStackSize == 1);
 }
 
-// NON_MATCHING | score: 0 (lower is better)
 Item* Item::setIconName(const std::wstring& iconName) {
     this->m_iconName = iconName;
     return this;
@@ -292,86 +291,86 @@ namespace ItemBootstrap {
 extern const int LEATHER_ARMOR_TEXTURES[2] = {209, 210};
 }
 
-static_assert(sizeof(SlabBlockItem) == 0xa0, "SlabBlockItem allocation ABI");
-static_assert(sizeof(AirItem) == 0x88, "AirItem allocation ABI");
-static_assert(sizeof(MultiBlockItem) == 0xa8, "MultiBlockItem allocation ABI");
-static_assert(sizeof(TintedBlockItem) == 0xa0, "TintedBlockItem allocation ABI");
-static_assert(sizeof(LeafBlockItem) == 0x98, "LeafBlockItem allocation ABI");
-static_assert(sizeof(PistonBlockItem) == 0x90, "PistonBlockItem allocation ABI");
-static_assert(sizeof(SnowItem) == 0x90, "SnowItem allocation ABI");
-static_assert(sizeof(WaterLilyBlockItem) == 0xa0, "WaterLilyBlockItem allocation ABI");
-static_assert(sizeof(AnvilBlockItem) == 0xa8, "AnvilBlockItem allocation ABI");
-static_assert(sizeof(ShulkerBoxBlockItem) == 0x90, "ShulkerBoxBlockItem allocation ABI");
-static_assert(sizeof(ShovelItem) == 0xa8, "ShovelItem allocation ABI");
-static_assert(sizeof(PickaxeItem) == 0xa8, "PickaxeItem allocation ABI");
-static_assert(sizeof(AxeItem) == 0xa8, "AxeItem allocation ABI");
-static_assert(sizeof(FlintAndSteelItem) == 0x80, "FlintAndSteelItem allocation ABI");
-static_assert(sizeof(FoodItem) == 0x98, "FoodItem allocation ABI");
-static_assert(sizeof(BowItem) == 0x98, "BowItem allocation ABI");
-static_assert(sizeof(ArrowItem) == 0x80, "ArrowItem allocation ABI");
-static_assert(sizeof(CoalItem) == 0x88, "CoalItem allocation ABI");
-static_assert(sizeof(Item) == 0x80, "Item allocation ABI");
-static_assert(sizeof(SwordItem) == 0x88, "SwordItem allocation ABI");
-static_assert(sizeof(BowlFoodItem) == 0x98, "BowlFoodItem allocation ABI");
-static_assert(sizeof(BlockPlanterItem) == 0x88, "BlockPlanterItem allocation ABI");
-static_assert(sizeof(HoeItem) == 0x88, "HoeItem allocation ABI");
-static_assert(sizeof(SeedItem) == 0x90, "SeedItem allocation ABI");
-static_assert(sizeof(ArmorItem) == 0xb0, "ArmorItem allocation ABI");
-static_assert(sizeof(HangingEntityItem) == 0x80, "HangingEntityItem allocation ABI");
-static_assert(sizeof(GoldenAppleItem) == 0x98, "GoldenAppleItem allocation ABI");
-static_assert(sizeof(SignItem) == 0x80, "SignItem allocation ABI");
-static_assert(sizeof(DoorItem) == 0x88, "DoorItem allocation ABI");
-static_assert(sizeof(BucketItem) == 0x88, "BucketItem allocation ABI");
-static_assert(sizeof(MinecartItem) == 0x88, "MinecartItem allocation ABI");
-static_assert(sizeof(SaddleItem) == 0x80, "SaddleItem allocation ABI");
-static_assert(sizeof(RedStoneDustItem) == 0x80, "RedStoneDustItem allocation ABI");
-static_assert(sizeof(SnowballItem) == 0x80, "SnowballItem allocation ABI");
-static_assert(sizeof(BoatItem) == 0x80, "BoatItem allocation ABI");
-static_assert(sizeof(MilkBucketItem) == 0x80, "MilkBucketItem allocation ABI");
-static_assert(sizeof(BookItem) == 0x80, "BookItem allocation ABI");
-static_assert(sizeof(EggItem) == 0x80, "EggItem allocation ABI");
-static_assert(sizeof(CompassItem) == 0xa0, "CompassItem allocation ABI");
-static_assert(sizeof(FishingRodItem) == 0x88, "FishingRodItem allocation ABI");
-static_assert(sizeof(ClockItem) == 0xa0, "ClockItem allocation ABI");
-static_assert(sizeof(FishFoodItem) == 0x98, "FishFoodItem allocation ABI");
-static_assert(sizeof(DyeItem) == 0x100, "DyeItem allocation ABI");
-static_assert(sizeof(BedItem) == 0x88, "BedItem allocation ABI");
-static_assert(sizeof(MapItem) == 0x88, "MapItem allocation ABI");
-static_assert(sizeof(ShearsItem) == 0x80, "ShearsItem allocation ABI");
-static_assert(sizeof(MobEffectInstance) == 0x18, "MobEffectInstance allocation ABI");
-static_assert(sizeof(EnderpearlItem) == 0x80, "EnderpearlItem allocation ABI");
-static_assert(sizeof(PotionItem) == 0x90, "PotionItem allocation ABI");
-static_assert(sizeof(BottleItem) == 0x80, "BottleItem allocation ABI");
-static_assert(sizeof(EnderEyeItem) == 0x80, "EnderEyeItem allocation ABI");
-static_assert(sizeof(SpawnEggItem) == 0x88, "SpawnEggItem allocation ABI");
-static_assert(sizeof(ExperienceBottleItem) == 0x80, "ExperienceBottleItem allocation ABI");
-static_assert(sizeof(FireChargeItem) == 0x88, "FireChargeItem allocation ABI");
-static_assert(sizeof(WritableBookItem) == 0x80, "WritableBookItem allocation ABI");
-static_assert(sizeof(WrittenBookItem) == 0x80, "WrittenBookItem allocation ABI");
-static_assert(sizeof(SeedFoodItem) == 0xa8, "SeedFoodItem allocation ABI");
-static_assert(sizeof(EmptyMapItem) == 0x80, "EmptyMapItem allocation ABI");
-static_assert(sizeof(SkullItem) == 0x80, "SkullItem allocation ABI");
-static_assert(sizeof(CarrotOnAStickItem) == 0x80, "CarrotOnAStickItem allocation ABI");
-static_assert(sizeof(SimpleFoiledItem) == 0x80, "SimpleFoiledItem allocation ABI");
-static_assert(sizeof(FireworksItem) == 0x80, "FireworksItem allocation ABI");
-static_assert(sizeof(FireworkChargeItem) == 0x88, "FireworkChargeItem allocation ABI");
-static_assert(sizeof(EnchantedBookItem) == 0x80, "EnchantedBookItem allocation ABI");
-static_assert(sizeof(ArmorStandItem) == 0x80, "ArmorStandItem allocation ABI");
-static_assert(sizeof(HorseArmorItem) == 0xc8, "HorseArmorItem allocation ABI");
-static_assert(sizeof(LeadItem) == 0x80, "LeadItem allocation ABI");
-static_assert(sizeof(NameTagItem) == 0x80, "NameTagItem allocation ABI");
-static_assert(sizeof(BannerItem) == 0x90, "BannerItem allocation ABI");
-static_assert(sizeof(EndCrystalItem) == 0x80, "EndCrystalItem allocation ABI");
-static_assert(sizeof(ChorusFruitItem) == 0x98, "ChorusFruitItem allocation ABI");
-static_assert(sizeof(SplashPotionItem) == 0x90, "SplashPotionItem allocation ABI");
-static_assert(sizeof(SpectralArrowItem) == 0x80, "SpectralArrowItem allocation ABI");
-static_assert(sizeof(TippedArrowItem) == 0x88, "TippedArrowItem allocation ABI");
-static_assert(sizeof(LingeringPotionItem) == 0x90, "LingeringPotionItem allocation ABI");
-static_assert(sizeof(ElytraItem) == 0x88, "ElytraItem allocation ABI");
-static_assert(sizeof(DebugFourjItem) == 0x80, "DebugFourjItem allocation ABI");
-static_assert(sizeof(RecordItem) == 0xa8, "RecordItem allocation ABI");
+ASSERT_SIZEOF(SlabBlockItem, 0xa0)
+ASSERT_SIZEOF(AirItem, 0x88)
+ASSERT_SIZEOF(MultiBlockItem, 0xa8)
+ASSERT_SIZEOF(TintedBlockItem, 0xa0)
+ASSERT_SIZEOF(LeafBlockItem, 0x98)
+ASSERT_SIZEOF(PistonBlockItem, 0x90)
+ASSERT_SIZEOF(SnowItem, 0x90)
+ASSERT_SIZEOF(WaterLilyBlockItem, 0xa0)
+ASSERT_SIZEOF(AnvilBlockItem, 0xa8)
+ASSERT_SIZEOF(ShulkerBoxBlockItem, 0x90)
+ASSERT_SIZEOF(ShovelItem, 0xa8)
+ASSERT_SIZEOF(PickaxeItem, 0xa8)
+ASSERT_SIZEOF(AxeItem, 0xa8)
+ASSERT_SIZEOF(FlintAndSteelItem, 0x80)
+ASSERT_SIZEOF(FoodItem, 0x98)
+ASSERT_SIZEOF(BowItem, 0x98)
+ASSERT_SIZEOF(ArrowItem, 0x80)
+ASSERT_SIZEOF(CoalItem, 0x88)
+ASSERT_SIZEOF(Item, 0x80)
+ASSERT_SIZEOF(SwordItem, 0x88)
+ASSERT_SIZEOF(BowlFoodItem, 0x98)
+ASSERT_SIZEOF(BlockPlanterItem, 0x88)
+ASSERT_SIZEOF(HoeItem, 0x88)
+ASSERT_SIZEOF(SeedItem, 0x90)
+ASSERT_SIZEOF(ArmorItem, 0xb0)
+ASSERT_SIZEOF(HangingEntityItem, 0x80)
+ASSERT_SIZEOF(GoldenAppleItem, 0x98)
+ASSERT_SIZEOF(SignItem, 0x80)
+ASSERT_SIZEOF(DoorItem, 0x88)
+ASSERT_SIZEOF(BucketItem, 0x88)
+ASSERT_SIZEOF(MinecartItem, 0x88)
+ASSERT_SIZEOF(SaddleItem, 0x80)
+ASSERT_SIZEOF(RedStoneDustItem, 0x80)
+ASSERT_SIZEOF(SnowballItem, 0x80)
+ASSERT_SIZEOF(BoatItem, 0x80)
+ASSERT_SIZEOF(MilkBucketItem, 0x80)
+ASSERT_SIZEOF(BookItem, 0x80)
+ASSERT_SIZEOF(EggItem, 0x80)
+ASSERT_SIZEOF(CompassItem, 0xa0)
+ASSERT_SIZEOF(FishingRodItem, 0x88)
+ASSERT_SIZEOF(ClockItem, 0xa0)
+ASSERT_SIZEOF(FishFoodItem, 0x98)
+ASSERT_SIZEOF(DyeItem, 0x100)
+ASSERT_SIZEOF(BedItem, 0x88)
+ASSERT_SIZEOF(MapItem, 0x88)
+ASSERT_SIZEOF(ShearsItem, 0x80)
+ASSERT_SIZEOF(MobEffectInstance, 0x18)
+ASSERT_SIZEOF(EnderpearlItem, 0x80)
+ASSERT_SIZEOF(PotionItem, 0x90)
+ASSERT_SIZEOF(BottleItem, 0x80)
+ASSERT_SIZEOF(EnderEyeItem, 0x80)
+ASSERT_SIZEOF(SpawnEggItem, 0x88)
+ASSERT_SIZEOF(ExperienceBottleItem, 0x80)
+ASSERT_SIZEOF(FireChargeItem, 0x88)
+ASSERT_SIZEOF(WritableBookItem, 0x80)
+ASSERT_SIZEOF(WrittenBookItem, 0x80)
+ASSERT_SIZEOF(SeedFoodItem, 0xa8)
+ASSERT_SIZEOF(EmptyMapItem, 0x80)
+ASSERT_SIZEOF(SkullItem, 0x80)
+ASSERT_SIZEOF(CarrotOnAStickItem, 0x80)
+ASSERT_SIZEOF(SimpleFoiledItem, 0x80)
+ASSERT_SIZEOF(FireworksItem, 0x80)
+ASSERT_SIZEOF(FireworkChargeItem, 0x88)
+ASSERT_SIZEOF(EnchantedBookItem, 0x80)
+ASSERT_SIZEOF(ArmorStandItem, 0x80)
+ASSERT_SIZEOF(HorseArmorItem, 0xc8)
+ASSERT_SIZEOF(LeadItem, 0x80)
+ASSERT_SIZEOF(NameTagItem, 0x80)
+ASSERT_SIZEOF(BannerItem, 0x90)
+ASSERT_SIZEOF(EndCrystalItem, 0x80)
+ASSERT_SIZEOF(ChorusFruitItem, 0x98)
+ASSERT_SIZEOF(SplashPotionItem, 0x90)
+ASSERT_SIZEOF(SpectralArrowItem, 0x80)
+ASSERT_SIZEOF(TippedArrowItem, 0x88)
+ASSERT_SIZEOF(LingeringPotionItem, 0x90)
+ASSERT_SIZEOF(ElytraItem, 0x88)
+ASSERT_SIZEOF(DebugFourjItem, 0x80)
+ASSERT_SIZEOF(RecordItem, 0xa8)
 
-// NON_MATCHING | score: 6165 (lower is better)
+// NON_MATCHING | score: 6175 (lower is better)
 void Item::staticCtor() {
     registerBlock(Blocks::WATER);
     registerBlock(Blocks::LAVA);

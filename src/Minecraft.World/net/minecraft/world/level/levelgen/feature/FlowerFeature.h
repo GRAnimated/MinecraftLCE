@@ -5,10 +5,10 @@
 
 class FlowerFeature : public Feature {
 public:
-    FlowerFeature(FlowerBlock*, FlowerBlock::Flower*);
+    FlowerFeature(FlowerBlock* block, FlowerBlock::Flower* flower);
 
     bool place(Level* level, Random& random, const BlockPos& pos) override;
-    void setFlower(FlowerBlock*, FlowerBlock::Flower*);
+    void setFlower(FlowerBlock* block, FlowerBlock::Flower* flower);
 
     FlowerBlock* m_flower;
     const BlockState* m_state;

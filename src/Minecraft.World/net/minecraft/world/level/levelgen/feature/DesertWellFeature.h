@@ -8,7 +8,7 @@ class DesertWellFeature : public Feature {
 public:
     DesertWellFeature();
     static void staticCtor();
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random&, const BlockPos& origin) override;
 
     static Predicate<const BlockState*>* SAND_PREDICATE;
     const BlockState* m_slab;

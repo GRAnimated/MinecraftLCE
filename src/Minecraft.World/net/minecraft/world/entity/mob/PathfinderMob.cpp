@@ -1,10 +1,10 @@
 #include "net/minecraft/world/entity/mob/PathfinderMob.h"
 
 #include "DecompUtils.h"
-#include "net/minecraft/world/entity/ai/Path.h"
-#include "net/minecraft/world/entity/ai/PathNavigation.h"
+#include "net/minecraft/world/entity/ai/navigation/PathNavigation.h"
 #include "net/minecraft/world/entity/mob/TamableAnimal.h"
 #include "net/minecraft/world/level/pathfinder/BlockPathTypes.h"
+#include "net/minecraft/world/level/pathfinder/Path.h"
 #include <memory>
 
 PathfinderMob::PathfinderMob(Level* level) : Mob(level) {
@@ -32,6 +32,7 @@ bool PathfinderMob::checkSpawnRules() {
     return this->getWalkTargetValue(BlockPos(this->m_x, this->getBoundingBox()->m_inY, this->m_z)) >= 0.0f;
 }
 
+// NON_MATCHING | score: 460 (lower is better)
 void PathfinderMob::tickLeash() {
     Mob::tickLeash();
     if (this->isLeashed()) {

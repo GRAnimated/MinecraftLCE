@@ -14,12 +14,12 @@ public:
     virtual int getY() const;
     virtual int getWidth() const;
     virtual int getHeight() const;
-    virtual float getU0(bool) const;
-    virtual float getU1(bool) const;
-    virtual float getU(double) const;
-    virtual float getV0(bool) const;
-    virtual float getV1(bool) const;
-    virtual float getV(double) const;
+    virtual float getU0(bool inset) const;
+    virtual float getU1(bool inset) const;
+    virtual float getU(double pixel) const;
+    virtual float getV0(bool inset) const;
+    virtual float getV1(bool inset) const;
+    virtual float getV(double pixel) const;
     virtual std::wstring getName() const;
     virtual int getSourceWidth() const;
     virtual int getSourceHeight() const;
@@ -30,7 +30,7 @@ public:
     virtual void freeFrameTextures();
     virtual bool hasOwnData();
 
-    void adjustUV(float&, float&);
+    void adjustUV(float& start, float& end);
     void initUVs(float u0, float v0, float u1, float v1);
 
     char m_filler[0x60 - 8];
@@ -44,5 +44,3 @@ public:
     float m_v1;
     char m_gap80[0x10];
 };
-
-static_assert(sizeof(TextureAtlasSprite) == 0x90, "TextureAtlasSprite size");

@@ -25,15 +25,13 @@ public:
     virtual std::wstring unk10() = 0;
     virtual void unk11() = 0;
     virtual bool unk12() = 0;
-    virtual std::wstring unk13(const std::wstring&);
+    virtual std::wstring unk13(const std::wstring& value);
     virtual void* unk14();
     virtual std::wstring unk15(bool titleUpdate);
     virtual void unk16() = 0;
     virtual void unk17() = 0;
     virtual void loadColourTable() = 0;
     virtual void loadStructureManager() = 0;
-    /** Retain recovered slots while their full signatures remain unresolved.
-     */
     virtual void unk18() = 0;
     virtual void unk19() = 0;
     virtual void unk20() = 0;
@@ -43,7 +41,7 @@ public:
     virtual void unk24() = 0;
     virtual ColourTable* getColourTable() = 0;
     virtual StructureManager* getStructureManager() = 0;
-    virtual ArchiveFile* getArchive() = 0;  // Original vtable offset 0x108.
+    virtual ArchiveFile* getArchive() = 0;
     virtual void unk26() = 0;
     virtual void unk27() = 0;
 

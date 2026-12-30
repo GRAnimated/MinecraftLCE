@@ -18,7 +18,6 @@ void DesertWellFeature::staticCtor() {
                                       Predicates<SandBlock::Variant*>::equalTo(SandBlock::Variant::DEFAULT));
 }
 
-// name guessed
 DesertWellFeature::DesertWellFeature() : Feature(false) {
     m_slab = Blocks::STONE_SLAB->defaultBlockState()
                  ->setValue(StoneSlabBlock::VARIANT, StoneSlabBlock::Variant::SANDSTONE)
@@ -27,8 +26,6 @@ DesertWellFeature::DesertWellFeature() : Feature(false) {
     m_water = Blocks::FLOWING_WATER->defaultBlockState();
 }
 
-/** Places the well, including the intermediate blocks later overwritten by slabs. */
-// name guessed
 bool DesertWellFeature::place(Level* level, Random&, const BlockPos& origin) {
     BlockPos pos = origin;
     while (level->isEmptyBlock(pos) && pos.getY() > 2)

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include "net/minecraft/core/BlockPos.h"
 
 class Level;
@@ -13,12 +15,14 @@ class BiomeDecorator {
 public:
     BiomeDecorator();
     virtual ~BiomeDecorator();
-    virtual void decorate(Level*, Random&, Biome*, const BlockPos&);
-    virtual void decorate(Biome*, Level*, Random&);
-    virtual void decorateOres(Level*, Random&);
+    virtual void decorate(Level* level, Random& random, Biome* biome, const BlockPos& pos);
+    virtual void decorate(Biome* biome, Level* level, Random& random);
+    virtual void decorateOres(Level* level, Random& random);
 
-    void decorateDepthSpan(Level*, Random&, int count, Feature*, int minHeight, int maxHeight);
-    void decorateDepthAverage(Level*, Random&, int count, Feature*, int centerHeight, int spread);
+    void decorateDepthSpan(Level* level, Random& random, int count, Feature* feature, int minHeight,
+                           int maxHeight);
+    void decorateDepthAverage(Level* level, Random& random, int count, Feature* feature, int center,
+                              int spread);
 
     bool m_decorating;
     BlockPos m_origin;
@@ -60,4 +64,4 @@ public:
     bool m_generateLiquids;
 };
 
-static_assert(sizeof(BiomeDecorator) == 0x100, "Switch biome decorator layout");
+ASSERT_SIZEOF(BiomeDecorator, 0x100)

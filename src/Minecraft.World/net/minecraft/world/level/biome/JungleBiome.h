@@ -10,9 +10,9 @@ public:
     static void staticCtor();
 
     int getBaseClass() override;
-    Feature* getTreeFeature(Random&) override;
-    Feature* getGrassFeature(Random&) override;
-    void decorate(Level*, Random&, const BlockPos&) override;
+    Feature* getTreeFeature(Random& random) override;
+    Feature* getGrassFeature(Random& random) override;
+    void decorate(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
     static const BlockState* TRUNK;

@@ -39,12 +39,12 @@ public:
 
     Vec3 operator/(Vec3 o) { return Vec3(m_x / o.m_x, m_y / o.m_y, m_z / o.m_z); }
 
-    static Vec3* newPermanent(double, double, double);
+    static Vec3* newPermanent(double x, double y, double z);
     static Vec3* newPermanent(const Vec3* other);
 
-    Vec3* xRot(float);
-    Vec3* yRot(float);
-    Vec3* zRot(float);
+    Vec3* xRot(float angle);
+    Vec3* yRot(float angle);
+    Vec3* zRot(float angle);
     double dot(Vec3* rhs);
     double length();
     double lengthSqr();
@@ -54,8 +54,8 @@ public:
     double distanceTo(Vec3* other);
     double distanceToSqr(Vec3* other);
     Vec3* subtract(Vec3* other);
-    Vec3* subtract(double, double, double);
-    Vec3* add(double, double, double);
+    Vec3* subtract(double x, double y, double z);
+    Vec3* add(double x, double y, double z);
     Vec3* add(Vec3* other);
     Vec3* vectorTo(Vec3* other);
     Vec3* cross(Vec3* other);
@@ -65,7 +65,7 @@ public:
     Vec3* getIntermediateWithYValue(Vec3* other, double y);
     Vec3* getIntermediateWithZValue(Vec3* other, double z);
     Vec3* normalize();
-    Vec3* scale(double);
+    Vec3* scale(double multiplier);
 
     Vec3* closestPointOnSegment(Vec3* segStart, Vec3* segEnd);  // made up name
     double distanceToSegment(Vec3* segStart, Vec3* segEnd);     // made up name

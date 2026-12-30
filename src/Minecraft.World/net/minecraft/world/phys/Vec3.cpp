@@ -95,7 +95,6 @@ Vec3* Vec3::getIntermediateWithXValue(Vec3* other, double x) {
     if (dx * dx < double(1.0e-7f))
         return nullptr;
     double weight = (x - m_x) / dx;
-    // Reject out-of-range weights; unordered comparisons fall through in the binary.
     if (weight < 0.0 || weight > 1.0)
         return nullptr;
     return newTemp(m_x + dx * weight, m_y + weight * dy, m_z + weight * dz);

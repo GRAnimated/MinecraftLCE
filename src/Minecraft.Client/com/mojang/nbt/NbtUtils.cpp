@@ -27,9 +27,7 @@ const BlockState* NbtUtils::readBlockState(CompoundTag* tag) {
                 }
             }
         }
-        // getAllKeys transfers ownership of the vector to the caller.
-        keys->~vector();
-        ::operator delete(keys);
+        delete keys;
     }
     return state;
 }

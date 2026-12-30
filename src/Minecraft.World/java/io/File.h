@@ -38,24 +38,25 @@ public:
     std::wstring m_name;
 };
 
-std::wstring char16towstring(wchar_t*);
-const char* wstringtofilename(const std::wstring&, char (&)[256]);
+std::wstring char16towstring(wchar_t* name);
+const char* wstringtofilename(const std::wstring& name, char (&buffer)[256]);
 std::string formatstr(const char* format, ...);
 std::wstring formatwstr(const wchar_t* format, ...);
 int CreateDirectoryA(const char*, void*);
+int DeleteFileA(const char*);
 int GetFileAttributesA(const char*);
 int MoveFileA(const char*, const char*);
 int GetLastError();
 
-bool isDirectory(const std::wstring&);
+bool isDirectory(const std::wstring& path);
 bool FindFirstFileA(const char*, _WIN32_FIND_DATAA*);
-std::wstring filenametowstring(const char*);
+std::wstring filenametowstring(const char* name);
 bool FindNextFileA(int, _WIN32_FIND_DATAA*);
-bool CloseHandle(nn::fs::FileHandle*) asm("_Z11CloseHandlei");
+bool CloseHandle(nn::fs::FileHandle*);
 // NOTE: this function declaration may be wrong as it seems that last argument differs with WiiU declaration
 nn::fs::FileHandle* CreateFileA(const char*, unsigned int, unsigned int, void*, unsigned int, unsigned int,
                                 void*);
 int GetFileSize(nn::fs::FileHandle*, unsigned int*);
-int ReadFile(nn::fs::FileHandle*, void*, unsigned int, unsigned int*,
-             _OVERLAPPED*) asm("_Z8ReadFileiPvjPjP11_OVERLAPPED");
+int ReadFile(nn::fs::FileHandle*, void*, unsigned int, unsigned int*, _OVERLAPPED*);
 unsigned int SetFilePointer(nn::fs::FileHandle*, int, int*, unsigned int);
+bool WriteFile(nn::fs::FileHandle*, const void*, unsigned int, unsigned int*, _OVERLAPPED*);

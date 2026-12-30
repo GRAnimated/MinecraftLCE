@@ -2,7 +2,6 @@
 
 #include <cmath>
 
-#include "cmath"
 #include "net/minecraft/world/Random.h"
 
 float* Mth::SIN = nullptr;  // name guessed
@@ -119,8 +118,6 @@ double Mth::wrapDegrees(double value) {
 }
 
 int64_t Mth::getSeed(int x, int y, int z) {
-    // The first product wraps at 32 bits before sign extension; the final
-    // products wrap at 64 bits, as in the original ARM64 integer operations.
     uint32_t wrappedX = static_cast<uint32_t>(x) * 3129871U;
     int64_t mixed = static_cast<int64_t>(static_cast<int32_t>(wrappedX))
                     ^ (static_cast<int64_t>(z) * 116129781LL) ^ static_cast<int64_t>(y);

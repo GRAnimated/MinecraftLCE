@@ -18,7 +18,7 @@ __thread Renderer::Context* sContext;
 static __thread MatrixStruct sMatrixResult;
 
 // NON_MATCHING | score: 800 (lower is better)
-extern "C" Renderer::Context* Renderer__getContext() {
+Renderer::Context* Renderer::getContext() {
     return sContext;
 }
 
@@ -34,7 +34,6 @@ Renderer::Context::Context(Renderer*, bool creationFlag) {
     m_ptr1DE8 = nullptr;
     m_ptr1DF0 = nullptr;
     m_creationFlag = creationFlag;
-    // Only the base entries are initialized; stack storage and matrix-dirty flags are preserved.
     m_matrixDepth[0] = 0;
     m_matrixStacks[0][0] = identityMatrix;
     m_matrixDepth[1] = 0;
@@ -486,11 +485,11 @@ void Renderer::UpdateGamma(unsigned short gamma) {
 }
 
 void Renderer::MatrixMode(int mode) {
-    Renderer__getContext()->m_matrixMode = mode;
+    getContext()->m_matrixMode = mode;
 }
 
 void Renderer::MatrixSetIdentity() {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     int mode = context->m_matrixMode;
     MatrixStruct& top = context->m_matrixStacks[mode][context->m_matrixDepth[mode]];
     top.m__[0] = identityMatrix.m__[0];
@@ -503,7 +502,7 @@ void Renderer::MatrixSetIdentity() {
 // name guessed
 // NON_MATCHING | score: 1940 (lower is better)
 float32x4_t Renderer::MultWithStack(MatrixStruct input) {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     int mode = context->m_matrixMode;
     MatrixStruct& top = context->m_matrixStacks[mode][context->m_matrixDepth[mode]];
     float32x4_t a = top.m__[0];
@@ -548,7 +547,7 @@ void Renderer::MatrixOrthogonal(float left, float right, float bottom, float top
 }
 
 void Renderer::MatrixPush() {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     int mode = context->m_matrixMode;
     MatrixStruct* top = &context->m_matrixStacks[mode][context->m_matrixDepth[mode]];
     memcpy(top + 1, top, sizeof(MatrixStruct));
@@ -556,14 +555,14 @@ void Renderer::MatrixPush() {
 }
 
 void Renderer::MatrixPop() {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     context->m_matrixDepth[context->m_matrixMode]--;
     context->m_matrixDirty[context->m_matrixMode] = true;
 }
 
 // NON_MATCHING | score: 800 (lower is better)
 float* Renderer::MatrixGet(int mode) {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     MatrixStruct& top = context->m_matrixStacks[mode][context->m_matrixDepth[mode]];
     float32x4_t a = top.m__[0];
     float32x4_t b = top.m__[1];
@@ -577,7 +576,7 @@ float* Renderer::MatrixGet(int mode) {
 }
 
 void Renderer::Set_matrixDirty() {
-    Context* context = Renderer__getContext();
+    Context* context = getContext();
     context->m_matrixStacks[0][0].m__[0] = identityMatrix.m__[0];
     context->m_matrixStacks[0][0].m__[1] = identityMatrix.m__[1];
     context->m_matrixStacks[0][0].m__[2] = identityMatrix.m__[2];

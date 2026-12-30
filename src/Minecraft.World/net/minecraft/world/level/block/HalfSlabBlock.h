@@ -52,8 +52,9 @@ public:
     int getBlockFaceShape(LevelSource*, const BlockState*, const BlockPos&, const Direction*) override;
     bool isSolidRender(const BlockState*) const override;
     int getResourceCount(Random*) override;
-    const BlockState* getStateForPlacement(Level*, const BlockPos&, const Direction*, float, float, float,
-                                           int, std::shared_ptr<LivingEntity>) override;
+    const BlockState* getStateForPlacement(Level* level, const BlockPos& pos, const Direction* dir, float x,
+                                           float y, float z, int data,
+                                           std::shared_ptr<LivingEntity> ent) override;
     bool isSilkTouchable() override;
     virtual std::wstring getAuxName(int aux) = 0;
     virtual bool isFullSize() const = 0;

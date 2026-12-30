@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AbstractTexturePack.h"
+#include "types.h"
 
 class DefaultTexturePack : public AbstractTexturePack {
 public:
@@ -19,3 +20,5 @@ public:
     void unk18() override;
     void unk19() override;
 };
+
+ASSERT_SIZEOF(DefaultTexturePack, 0xd8)

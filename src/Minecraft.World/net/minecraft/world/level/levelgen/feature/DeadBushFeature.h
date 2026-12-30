@@ -9,7 +9,7 @@ class DeadBushFeature : public Feature {
 public:
     DeadBushFeature(Block*);
     ~DeadBushFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 };
 
 ASSERT_SIZEOF(DeadBushFeature, 0x10)

@@ -5,5 +5,5 @@
 class HellPortalFeature : public Feature {
 public:
     HellPortalFeature() = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
 };

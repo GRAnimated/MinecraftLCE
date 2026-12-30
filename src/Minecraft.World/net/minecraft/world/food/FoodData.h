@@ -16,9 +16,9 @@ public:
     int m_tickTimer;
     int m_lastFoodLevel;
 
-    void eat(int, float);
-    void eat(FoodItem*, const not_null_ptr<ItemInstance>&);
-    void addExhaustion(float exhaustionLevel);
+    void eat(int nutrition, float saturationModifier);
+    void eat(FoodItem* food, const not_null_ptr<ItemInstance>& item);
+    void addExhaustion(float exhaustion);
     void tick(const std::shared_ptr<Player>& player);
     void readAdditionalSaveData(CompoundTag* tag);
     void addAdditionalSaveData(CompoundTag* tag);

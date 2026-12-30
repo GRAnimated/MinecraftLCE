@@ -14,22 +14,24 @@ class EndIslandFeature;
 
 class TheEndLevelSource : public ChunkGenerator {
 public:
-    TheEndLevelSource(Level*, bool, long long, const BlockPos&);
+    TheEndLevelSource(Level* level, bool generateStructures, long long seed, const BlockPos& spawn);
     ~TheEndLevelSource() override;
-    LevelChunk* createChunk(int, int) override;
-    void postProcess(int, int) override;
+    LevelChunk* createChunk(int x, int z) override;
+    void postProcess(int x, int z) override;
     bool postProcessLoadedChunk(LevelChunk*, int, int) override;
-    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory*, const BlockPos&) override;
-    BlockPos* findNearestMapFeature(Level*, const std::wstring&, const BlockPos&, bool) override;
+    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory* category, const BlockPos& pos) override;
+    BlockPos* findNearestMapFeature(Level* level, const std::wstring& name, const BlockPos& pos,
+                                    bool unexplored) override;
     void recreateLogicStructuresForChunk(LevelChunk*, int, int) override;
-    bool isPosInFeature(Level*, const std::wstring&, const BlockPos&) override;
+    bool isPosInFeature(Level*, const std::wstring& name, const BlockPos& pos) override;
 
-    void prepareHeights(int, int, ChunkPrimer*);
-    arrayWithLength<double> getHeights(arrayWithLength<double>, int, int, int, int, int, int);
-    void buildSurfaces(ChunkPrimer*);
-    bool fjIslandCheck(int, int);
-    double fjIslandProximity(int, int);
-    float getIslandHeightValue(int, int, int, int);
+    void prepareHeights(int x, int z, ChunkPrimer* primer);
+    arrayWithLength<double> getHeights(arrayWithLength<double> result, int x, int y, int z, int width,
+                                       int height, int depth);
+    void buildSurfaces(ChunkPrimer* primer);
+    bool fjIslandCheck(int x, int z);
+    double fjIslandProximity(int x, int z);
+    float getIslandHeightValue(int x, int z, int offsetX, int offsetZ);
 
     Random* m_random;
     Random* m_decorationRandom;

@@ -1,15 +1,19 @@
 #include "net/minecraft/world/level/gamemode/minigames/glide/GlideRingGenerator.h"
 
+#include "net/minecraft/client/renderer/texture/IconRegister.h"
 #include "net/minecraft/core/BlockPos.h"
 #include "net/minecraft/world/phys/AABB.h"
 
 TextureAtlasSprite* GlideRingGenerator::sIcons[3];  // name guessed
+const std::wstring GlideRingGenerator::sIconNames[3]
+    = {L"diamondRing", L"goldRing", L"emeraldRing"};  // name guessed
 const int GlideRingGenerator::sCornerCounts[3] = {0, 1, 3};
 const int GlideRingGenerator::sRadii[3] = {2, 3, 4};
 const int GlideRingGenerator::sStraightOffsets[3] = {-1, 0, 1};  // name guessed
 const int GlideRingGenerator::sCornerRadii[3] = {0, 2, 3};
 const int GlideRingGenerator::sCornerOffsets[3] = {-2, -3, 2};
 
+// NON_MATCHING | score: 70 (lower is better)
 void GlideRingGenerator::BuildRing(std::vector<BlockPos>& blocks, const AABB* bounds, eGlideRingSize size) {
     BlockPos center(bounds->getCenter()->m_x, bounds->getCenter()->m_y, bounds->getCenter()->m_z);
     double width = bounds->m_axX - bounds->m_inX;
@@ -36,6 +40,7 @@ void GlideRingGenerator::BuildRing(std::vector<BlockPos>& blocks, const AABB* bo
 }
 
 // name guessed
+// NON_MATCHING | score: 40 (lower is better)
 void GlideRingGenerator::appendSegment(std::vector<BlockPos>& blocks, const BlockPos& center,
                                        eGlideRingSize size, unsigned int segment, int plane) {
     int count = 3;
@@ -54,11 +59,18 @@ void GlideRingGenerator::appendSegment(std::vector<BlockPos>& blocks, const Bloc
     } while (index != count);
 }
 
+void GlideRingGenerator::registerIcons(IconRegister* iconRegister) {
+    sIcons[0] = iconRegister->registerIcon(sIconNames[0]);
+    sIcons[1] = iconRegister->registerIcon(sIconNames[1]);
+    sIcons[2] = iconRegister->registerIcon(sIconNames[2]);
+}
+
 TextureAtlasSprite* GlideRingGenerator::getIcon(eGlideRingSize size) {
     return sIcons[static_cast<unsigned int>(size)];
 }
 
 // name guessed
+// NON_MATCHING | score: 665 (lower is better)
 BlockPos GlideRingGenerator::orientOffset(const BlockPos& center, int plane, int horizontal, int vertical) {
     if (plane == 2) {
         return BlockPos(center.getX() + horizontal, center.getY(), center.getZ() + vertical);

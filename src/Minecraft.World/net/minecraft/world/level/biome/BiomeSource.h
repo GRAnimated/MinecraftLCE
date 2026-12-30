@@ -48,8 +48,9 @@ public:
         void NullBiomeSection(int x, int z, int width, int depth);
 
         int GetBiomeSectionWidth();
-        void UpdateBiomeMapPixelsInRegion(unsigned int* mapPixels, unsigned int x, unsigned int z,
-                                          unsigned int width, unsigned int depth, bool& bl0, bool bl1);
+        void UpdateBiomeMapPixelsInRegion(unsigned int* pixels, unsigned int x, unsigned int z,
+                                          unsigned int width, unsigned int depth, bool& missing,
+                                          bool unzoomed);
 
         BlockPos GetCursorBlockPos(float x, float z);
         long long GetSeed();

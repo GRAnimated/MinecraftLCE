@@ -8,12 +8,10 @@
 #include "net/minecraft/world/level/block/state/BlockState.h"
 #include "net/minecraft/world/level/material/Material.h"
 
-// name guessed
 HugeMushroomFeature::HugeMushroomFeature(Block* type) : Feature(true), m_type(type) {}
 
 HugeMushroomFeature::HugeMushroomFeature() : Feature(false), m_type(nullptr) {}
 
-// name guessed
 bool HugeMushroomFeature::place(Level* level, Random& random, const BlockPos& pos) {
     Block* type = m_type;
     if (!type)
@@ -99,7 +97,6 @@ bool HugeMushroomFeature::place(Level* level, Random& random, const BlockPos& po
                 }
                 if (variant == HugeMushroomBlock::Variant::CENTER && y < pos.getY() + height)
                     variant = HugeMushroomBlock::Variant::ALL_INSIDE;
-                // The shipped Switch check reads the origin Y on both sides.
                 if (variant == HugeMushroomBlock::Variant::ALL_INSIDE && pos.getY() < pos.getY() + height - 1)
                     continue;
                 BlockPos candidate(x, y, z);

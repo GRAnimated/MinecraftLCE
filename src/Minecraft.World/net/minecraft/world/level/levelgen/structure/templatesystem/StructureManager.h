@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include <string>
 #include <unordered_map>
 
@@ -25,4 +27,4 @@ public:
 private:
     static const wchar_t* const s_resourceNames[RESOURCE_COUNT];
 };
-static_assert(sizeof(StructureManager) == 0x38, "Original structure manager allocation");
+ASSERT_SIZEOF(StructureManager, 0x38)

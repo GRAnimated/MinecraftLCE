@@ -2,7 +2,6 @@
 
 std::vector<int> Tutorial::STATE_ORDER;  // name guessed
 
-/** Appends the tutorial items in the order stored in the Switch executable. */
 void Tutorial::staticCtor() {
     STATE_ORDER.push_back(1);
     STATE_ORDER.push_back(2);

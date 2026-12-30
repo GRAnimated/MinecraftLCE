@@ -33,8 +33,9 @@ public:
     static fuiMatrix GLOBAL_MATRIX;
     static fuiRenderNodeColor DEFAULT_COLORS[2];
 
-    fuiRenderNode(fuiRenderNode*, fuiRenderNode*, fuiObject*, unsigned int, eFuiObjectType, unsigned char,
-                  fuiRGBA*, unsigned char, bool, fuiFile*);
+    fuiRenderNode(fuiRenderNode* stage, fuiRenderNode* timeline, fuiObject* fuiObject, unsigned int a5,
+                  eFuiObjectType fuiObjectType, unsigned char a7, fuiRGBA* color, unsigned char a9, bool a10,
+                  fuiFile* fuiFile);
 
     virtual ~fuiRenderNode();
     virtual void shutdown();

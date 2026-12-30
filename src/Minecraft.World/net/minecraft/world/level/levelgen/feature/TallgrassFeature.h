@@ -6,9 +6,9 @@
 
 class TallgrassFeature : public Feature {
 public:
-    TallgrassFeature(TallGrassBlock::Variant*);
+    TallgrassFeature(TallGrassBlock::Variant* variant);
     ~TallgrassFeature() override = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 
 private:
     const BlockState* m_state;

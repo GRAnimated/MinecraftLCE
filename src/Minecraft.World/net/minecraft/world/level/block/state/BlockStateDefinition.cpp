@@ -13,12 +13,10 @@ const BlockState* BlockStateDefinition::any() {
     return m_states[0];
 }
 
-// name guessed
 bool BlockStateDefinition::hasProperty(const Property* property) const {
     return std::find(m_properties.begin(), m_properties.end(), property) != m_properties.end();
 }
 
-// name guessed
 // NON_MATCHING | score: 840 (lower is better)
 Boxed* BlockStateDefinition::getPropertyValue(const Property* property, unsigned short state) const {
     unsigned int index = 0;
@@ -31,7 +29,6 @@ Boxed* BlockStateDefinition::getPropertyValue(const Property* property, unsigned
     return nullptr;
 }
 
-// name guessed
 const BlockState* BlockStateDefinition::getNeighbour(const Property* property, Boxed* value,
                                                      unsigned short state) const {
     unsigned int index = 0;
@@ -48,7 +45,6 @@ const BlockState* BlockStateDefinition::getNeighbour(const Property* property, B
     return m_states[neighbour];
 }
 
-// name guessed
 const std::vector<const Property*>& BlockStateDefinition::getProperties() const {
     return m_properties;
 }

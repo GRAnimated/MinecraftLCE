@@ -6,8 +6,6 @@
 
 #include <vector>
 
-/** The original implementation serializes a pointer vector with a mutex.
- */
 template <typename T>
 class XLockFreeStack {
 public:
@@ -16,7 +14,7 @@ public:
 
     // name guessed
     void doSomething() {}
-    void Push(T*);
+    void Push(T* value);
     T* Pop();
 
     std::vector<T*> m_vector;

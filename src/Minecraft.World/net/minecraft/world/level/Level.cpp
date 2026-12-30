@@ -616,27 +616,23 @@ bool Level::explodeNextEnderCrystal() {
     return true;
 }
 
-// name guessed: the shared read-only 0.15f threshold at 0x7100e134b8.
+// name guessed
 extern const float gFreezingTemperature;
 
 bool Level::shouldFreezeIgnoreNeighbors(const BlockPos& pos) {
     return shouldFreeze(pos, false);
 }
 
-// name guessed
-bool Level::shouldFreezeWithNeighbors(const BlockPos& pos) {
+bool Level::shouldFreeze(const BlockPos& pos) {
     return shouldFreeze(pos, true);
 }
 
-// name guessed
 bool Level::isWaterAt(const BlockPos& pos) {
     return getBlockState(pos)->getMaterial() == Material::WATER;
 }
 
-// name guessed
 // NON_MATCHING | score: 315 (lower is better)
 bool Level::shouldFreeze(const BlockPos& pos, bool checkNeighbors) {
-    // The original b.gt allows an unordered temperature to continue.
     if (getBiome(pos)->getTemperature(&pos) > gFreezingTemperature)
         return false;
     if (pos.getY() >= 0 && pos.getY() < 256 && getBrightness(LightLayer::BLOCK, pos) < 10) {
@@ -654,5 +650,4 @@ bool Level::shouldFreeze(const BlockPos& pos, bool checkNeighbors) {
     return false;
 }
 
-/** Freezing threshold shared by the temperature checks. */
 extern const float gFreezingTemperature = 0.15f;

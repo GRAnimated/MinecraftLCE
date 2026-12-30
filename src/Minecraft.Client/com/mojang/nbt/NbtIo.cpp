@@ -79,8 +79,6 @@ CompoundTag* NbtIo::decompress(arrayWithLength<unsigned char> array) {
     DataInputStream dataInputStream(&byteArrayInputStream);
 
     CompoundTag* tag = NbtIo::read(&dataInputStream);
-    // The target resets its borrowed array view before destroying the stream.
-    // 0x7100016654 was named as a default constructor, but preserves the vptr.
     byteArrayInputStream.reset();
     dataInputStream.close();
 

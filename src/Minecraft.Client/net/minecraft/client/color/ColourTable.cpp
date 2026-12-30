@@ -5,7 +5,7 @@
 #include "java/io/DataInputStream.h"
 
 const wchar_t* const ColourTable::s_colourNames[ColourTable::COLOUR_COUNT] = {
-    // name guessed
+// name guessed
 #include "ColourNames.inc"
 
 };
@@ -32,7 +32,7 @@ ColourTable::ColourTable(const ColourTable& original, unsigned char* data, unsig
 void ColourTable::read(unsigned char* data, unsigned int size) {
     ByteArrayInputStream bytes(arrayWithLength<unsigned char>(data, size));
     DataInputStream input(&bytes);
-    input.readInt();  // The original format header is read but not validated.
+    input.readInt();
     int count = input.readInt();
     while (count > 0) {
         const auto name = input.readUTF();

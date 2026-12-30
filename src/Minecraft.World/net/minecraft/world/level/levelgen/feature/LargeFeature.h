@@ -9,7 +9,7 @@ class LargeFeature {
 public:
     LargeFeature();
     virtual ~LargeFeature();
-    virtual void apply(Level*, int, int, ChunkPrimer*);
+    virtual void apply(Level* level, int chunkX, int chunkZ, ChunkPrimer* primer);
     virtual void addFeature(Level*, int, int, int, int, ChunkPrimer*);
 
     int m_radius;

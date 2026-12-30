@@ -25,7 +25,7 @@ Inventory::Inventory(Player* player) : m_lastSelected(ItemInstance::EMPTY), m_ca
     m_player = player;
 }
 
-// NON_MATCHING | score: 4320 (lower is better)
+// NON_MATCHING | score: 4320 (D2), 5 (D0) (lower is better)
 Inventory::~Inventory() {
     m_items.deleteData();
     m_armor.deleteData();
@@ -60,8 +60,6 @@ void Inventory::swapPaint(int direction) {
         m_selected -= 9;
 }
 
-/** Nonmatching: minigame-specific slot restrictions remain to be reconstructed.
- */
 // name guessed
 // NON_MATCHING | score: 1995 (lower is better)
 int Inventory::getFreeSlot() {
@@ -131,8 +129,6 @@ int Inventory::addResource(int slot, not_null_ptr<ItemInstance> item) {
         }
         setItem(slot, stack);
     }
-    // A newly created zero-count stack reports AIR through getItem(). Use the
-    // incoming item's limit until the destination becomes nonempty.
     int amount = std::min(remaining, item->getMaxStackSize() - stack->getCount());
     amount = std::min(amount, getMaxStackSize() - stack->getCount());
     if (amount > 0) {
@@ -147,8 +143,6 @@ bool Inventory::add(not_null_ptr<ItemInstance> item) {
     return add(-1, item);
 }
 
-/** Nonmatching: item-collection statistics and achievements remain to be reconstructed.
- */
 // name guessed
 // NON_MATCHING | score: 15193 (lower is better)
 bool Inventory::add(int slot, not_null_ptr<ItemInstance> item) {

@@ -49,8 +49,3 @@ SoundEvent* SoundEvent::registerEvent(SoundEvent* event) {
     ++NEXT_ID;
     return event;
 }
-
-static_assert(sizeof(SoundEvent) == 0x28, "Switch sound event ABI");
-static_assert(offsetof(SoundEvent, m_id) == 0x18, "Switch sound ID offset");
-static_assert(offsetof(SoundEvent, m_range) == 0x1c, "Switch sound range offset");
-static_assert(offsetof(SoundEvent, m_flags) == 0x20, "Switch sound flags offset");

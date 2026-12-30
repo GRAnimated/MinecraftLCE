@@ -12,11 +12,9 @@ public:
 
     NetherBridgeFeature();
     ~NetherBridgeFeature() override;
-    std::vector<Biome::MobSpawnerData*>* getSpawnList();
+    std::vector<Biome::MobSpawnerData*>* getBridgeEnemies();
 
 private:
-    /** Structure-owned spawn data and trailing state are still external reconstruction work.
-     */
     char m_unknown68[0x28];
 };
 

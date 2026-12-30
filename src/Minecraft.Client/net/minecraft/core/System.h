@@ -4,7 +4,6 @@
 #include <cstring>
 
 #include "net/minecraft/world/ArrayWithLength.h"
-#include "net/minecraft/world/level/biome/Biome.h"
 #include "nn/os/os_MutexTypes.h"
 
 #include <sstream>
@@ -15,8 +14,9 @@ class Node;
 // TODO: Find locations
 void InitializeCriticalSection(nn::os::MutexType* mutexType);
 void InitializeCriticalSectionAndSpinCount(nn::os::MutexType* mutexType, unsigned long spinCount);
-void DeleteCriticalSection(nn::os::MutexType* mutexType);
-std::intptr_t InterlockedCompareExchangeRelease(volatile std::intptr_t*, std::intptr_t, std::intptr_t);
+void DeleteCriticalSection(nn::os::MutexType* mutex);
+std::intptr_t InterlockedCompareExchangeRelease(volatile std::intptr_t* destination, std::intptr_t exchange,
+                                                std::intptr_t comparand);
 template <typename T>
 const std::wstring _toString(T type) {
     std::wstringstream ss;
@@ -28,7 +28,7 @@ template <typename T>
 T _fromString(const std::wstring&);
 
 std::wstring trimString(const std::wstring& str);
-size_t javaStringHashCode(const std::wstring& str);
+size_t javaStringHashCode(const std::wstring& value);
 
 class System {
 public:
@@ -41,7 +41,7 @@ public:
     static long processTimeInMilliSecs();
     static long processTimeInNanoSecs();
     static long processTimeInMicroSecs();
-    static long processTime(System::ETimeGranularity);
+    static long processTime(ETimeGranularity granularity);
 
     template <typename T>
     static void arraycopy(arrayWithLength<T> src, unsigned int srcOff, arrayWithLength<T>* dest,

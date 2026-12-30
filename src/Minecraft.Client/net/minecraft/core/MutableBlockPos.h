@@ -20,6 +20,6 @@ public:
     }
 
     void set(const BlockPos&);
-    MutableBlockPos* set(const Vec3i&);
-    MutableBlockPos* move(const Direction*, int amount);
+    MutableBlockPos* set(const Vec3i& pos);
+    MutableBlockPos* move(const Direction* direction, int amount);
 };

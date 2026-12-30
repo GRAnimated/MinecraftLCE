@@ -17,16 +17,17 @@ class LakeFeature;
 
 class FlatLevelSource : public ChunkGenerator, public GenericOverworldLevelSource {
 public:
-    FlatLevelSource(Level*, long long, bool, SuperflatConfig*);
+    FlatLevelSource(Level* level, long long seed, bool structures, SuperflatConfig* config);
     ~FlatLevelSource() override;
-    LevelChunk* createChunk(int, int) override;
-    void postProcess(int, int) override;
+    LevelChunk* createChunk(int x, int z) override;
+    void postProcess(int x, int z) override;
     bool postProcessLoadedChunk(LevelChunk*, int, int) override;
-    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory*, const BlockPos&) override;
-    BlockPos* findNearestMapFeature(Level*, const std::wstring&, const BlockPos&, bool) override;
-    void recreateLogicStructuresForChunk(LevelChunk*, int, int) override;
-    bool isPosInFeature(Level*, const std::wstring&, const BlockPos&) override;
-    void prepareHeights(int, int, ChunkPrimer*) override;
+    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory* category, const BlockPos& pos) override;
+    BlockPos* findNearestMapFeature(Level* level, const std::wstring& name, const BlockPos& pos,
+                                    bool unexplored) override;
+    void recreateLogicStructuresForChunk(LevelChunk*, int x, int z) override;
+    bool isPosInFeature(Level*, const std::wstring& name, const BlockPos& pos) override;
+    void prepareHeights(int, int, ChunkPrimer* primer) override;
     bool isFlat() override;
 
 private:

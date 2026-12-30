@@ -1,6 +1,6 @@
 #pragma once
 
-#include "net/minecraft/world/stats/Stat.h"
+#include "net/minecraft/stats/Stat.h"
 #include "types.h"
 
 class Item;
@@ -9,12 +9,12 @@ class ItemInstance;
 
 class Achievement : public Stat {
 public:
-    Achievement(int, const std::wstring&, int, int, Item*, Achievement*);
-    Achievement(int, const std::wstring&, int, int, Block*, Achievement*);
+    Achievement(int id, const std::wstring& name, int x, int y, Item* icon, Achievement* parent);
+    Achievement(int id, const std::wstring& name, int x, int y, Block* icon, Achievement* parent);
     ~Achievement() override;
     Achievement* setFlag();
     Achievement* setSpecial();
-    Achievement* registerStat(bool) override;
+    Achievement* registerStat(bool addToList) override;
     bool isAchievement() override;
     Achievement* setIndependent();
     int getAchievementId();

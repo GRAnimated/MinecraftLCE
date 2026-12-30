@@ -11,9 +11,7 @@
 AbstractTexturePack::AbstractTexturePack(unsigned int id, File* file, const std::wstring& name,
                                          TexturePack* pack)
     : m_id(id), m_name(name), m_file(file), m_unk90(nullptr), m_unk98(0), m_unka0(nullptr), m_unka8(0),
-      m_parent(pack), m_colourTable(nullptr), m_structureManager(nullptr), m_unkd0(-1) {
-    // The original constructor leaves the field at 0xc8 untouched.
-}
+      m_parent(pack), m_colourTable(nullptr), m_structureManager(nullptr), m_unkd0(-1) {}
 // name guessed
 AbstractTexturePack::~AbstractTexturePack() = default;
 
@@ -76,9 +74,6 @@ ArchiveFile* AbstractTexturePack::getArchive() {
     return nullptr;
 }
 
-[[noreturn]] void packLoadError(void*, const wchar_t*,
-                                ...) asm("_ZN20CConsoleMinecraftApp14FatalLoadErrorEPKwz");
-
 // name guessed
 void AbstractTexturePack::loadColourTable() {
     loadDefaultColourTable();
@@ -86,11 +81,11 @@ void AbstractTexturePack::loadColourTable() {
 }
 
 // name guessed
-// NON_MATCHING | score: 847 (lower is better)
+// NON_MATCHING | score: 1252 (lower is better)
 void AbstractTexturePack::loadDefaultColourTable() {
     File file(TexturePack::unk15(true).append(L"res/colours.col"));
     if (!file.exists())
-        packLoadError(nullptr, nullptr, 251);
+        CConsoleMinecraftApp::sInstance.FatalLoadError(nullptr, 251);
     const auto length = file.length();
     arrayWithLength<unsigned char> buffer(static_cast<unsigned int>(length), true);
     FileInputStream input(file);

@@ -14,12 +14,13 @@
 #include "net/minecraft/world/level/block/state/EnumProperty.h"
 #include "net/minecraft/world/level/material/Material.h"
 
-LogBlock::LogAxis* X = new LogBlock::LogAxis(L"x");
-LogBlock::LogAxis* Y = new LogBlock::LogAxis(L"y");
-LogBlock::LogAxis* Z = new LogBlock::LogAxis(L"z");
-LogBlock::LogAxis* NONE = new LogBlock::LogAxis(L"none");
+LogBlock::LogAxis* LogBlock::LogAxis::X = new LogBlock::LogAxis(L"x");
+LogBlock::LogAxis* LogBlock::LogAxis::Y = new LogBlock::LogAxis(L"y");
+LogBlock::LogAxis* LogBlock::LogAxis::Z = new LogBlock::LogAxis(L"z");
+LogBlock::LogAxis* LogBlock::LogAxis::NONE = new LogBlock::LogAxis(L"none");
 
-LogBlock::LogAxis* VALUES[4] = {X, Y, Z, NONE};
+LogBlock::LogAxis* LogBlock::LogAxis::VALUES[4]
+    = {LogBlock::LogAxis::X, LogBlock::LogAxis::Y, LogBlock::LogAxis::Z, LogBlock::LogAxis::NONE};
 
 const unsigned int LogBlock::DESCRIPTION_IDS[6]
     = {0xB851C01, StringIDs::SpruceWood, StringIDs::BirchWood, StringIDs::JungleWood, StringIDs::AcaciaWood};

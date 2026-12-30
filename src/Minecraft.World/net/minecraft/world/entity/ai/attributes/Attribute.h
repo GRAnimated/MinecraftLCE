@@ -16,13 +16,13 @@ public:
 
 class BaseAttribute : public Attribute {
 public:
-    BaseAttribute(Attribute*, eATTRIBUTE_ID, double);
+    BaseAttribute(Attribute* parent, eATTRIBUTE_ID id, double defaultValue);
     ~BaseAttribute() override;
     int getId() override;
     double getDefaultValue() override;
     bool isClientSyncable() override;
     Attribute* getParentAttribute() override;
-    void setSyncable(bool) override;
+    void setSyncable(bool syncable) override;
 
 private:
     Attribute* m_parent;
@@ -36,10 +36,11 @@ public:
     static RangedAttribute* ATTACK_DAMAGE;
     static RangedAttribute* ATTACK_SPEED;
 
-    RangedAttribute(Attribute*, eATTRIBUTE_ID, double, double, double);
+    RangedAttribute(Attribute* parent, eATTRIBUTE_ID id, double defaultValue, double minValue,
+                    double maxValue);
     ~RangedAttribute() override;
 
-    double sanitizeValue(double) override;
+    double sanitizeValue(double value) override;
 
 private:
     double m_minValue;

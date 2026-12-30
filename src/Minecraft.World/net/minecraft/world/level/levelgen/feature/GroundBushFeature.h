@@ -5,7 +5,7 @@
 class GroundBushFeature : public TreeFeature {
 public:
     GroundBushFeature(const BlockState* trunk, const BlockState* leaves);
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 
 private:
     const BlockState* m_bushLeaves;

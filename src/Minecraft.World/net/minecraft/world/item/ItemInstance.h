@@ -31,7 +31,7 @@ public:
     bool isEmpty() const;
     int getCount();
     void updateEmptyCacheFlag();
-    void setCount(int);
+    void setCount(int count);
     Item* getItem() const;
     ~ItemInstance();
     void init(Item* item, int count, int aux);
@@ -44,16 +44,16 @@ public:
     ItemInstance(CompoundTag*);
     static void addDataWalkers(DataFixerUpper*);
     not_null_ptr<ItemInstance> copy() const;
-    void grow(int);
-    void shrink(int);
-    not_null_ptr<ItemInstance> split(int);
+    void grow(int count);
+    void shrink(int count);
+    not_null_ptr<ItemInstance> split(int count);
     void useOn(std::shared_ptr<Player>, Level*, const BlockPos&, InteractionHand::EInteractionHand,
                const Direction*, float, float, float, bool);
     void getDestroySpeed(const BlockState*);
     void TestUse(Level*, std::shared_ptr<Player>, InteractionHand::EInteractionHand);
     void use(Level*, std::shared_ptr<Player>, InteractionHand::EInteractionHand);
     void finishUsingItem(Level*, std::shared_ptr<Player>);
-    CompoundTag* save(CompoundTag*);
+    CompoundTag* save(CompoundTag* tag);
     int getMaxStackSize();
     bool hasTag();
     CompoundTag* getTag();
@@ -73,7 +73,7 @@ public:
     void interactEnemy(std::shared_ptr<Player>, std::shared_ptr<LivingEntity>,
                        InteractionHand::EInteractionHand);
     void copy_not_shared() const;
-    static bool tagMatches(const not_null_ptr<ItemInstance>&, const not_null_ptr<ItemInstance>&);
+    static bool tagMatches(const not_null_ptr<ItemInstance>& first, const not_null_ptr<ItemInstance>& second);
     void matches(const not_null_ptr<ItemInstance>&, bool);
     static void matches(const not_null_ptr<ItemInstance>&, const not_null_ptr<ItemInstance>&, bool);
     void sameItem(const not_null_ptr<ItemInstance>&);
@@ -90,7 +90,7 @@ public:
     int getUseDuration();
     int getUseAnimation() const;
     void releaseUsing(Level*, std::shared_ptr<LivingEntity>, int);
-    void setTag(CompoundTag*);
+    void setTag(CompoundTag* tag);
     void addTagElement(std::wstring, Tag*);
     void getOrCreateTagElement(const std::wstring&);
     void getTagElement(const std::wstring&);
@@ -122,7 +122,7 @@ public:
     void hasAdventureModeBreakTagForBlock(Block*);
     void hasAdventureModePlaceTagForBlock(Block*);
     void getPopTime() const;
-    void setPopTime(int);
+    void setPopTime(int ticks);
     void set4JData(int);
     void get4JData();
     void hasPotionStrengthBar();

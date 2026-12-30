@@ -1,4 +1,4 @@
-#include "net/minecraft/world/stats/Stat.h"
+#include "net/minecraft/stats/Stat.h"
 
 Stat::Formatter* Stat::DEFAULT_FORMAT;  // name guessed
 std::vector<Stat*>* Stat::ALL_STATS = new std::vector<Stat*>;

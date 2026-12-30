@@ -156,9 +156,10 @@ LevelChunk* ServerChunkCache::updateCacheAndPostProcess(int chunkX, int chunkZ, 
 
     int idx = computeIdx(chunkX, chunkZ);
 
-    if (InterlockedCompareExchangeRelease((volatile intptr_t*)&m_chunks[idx], (intptr_t)newChunk,
-                                          (intptr_t)oldChunk)
-        == (intptr_t)oldChunk) {
+    if (InterlockedCompareExchangeRelease(reinterpret_cast<volatile std::intptr_t*>(&m_chunks[idx]),
+                                          reinterpret_cast<std::intptr_t>(newChunk),
+                                          reinterpret_cast<std::intptr_t>(oldChunk))
+        == reinterpret_cast<std::intptr_t>(oldChunk)) {
         EnterCriticalSection(&m_mutex);
 
         PIXBeginNamedEvent(0.0, "Lighting chunk");

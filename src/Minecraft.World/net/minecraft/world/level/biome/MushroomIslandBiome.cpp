@@ -5,14 +5,13 @@
 #include "net/minecraft/world/level/block/Block.h"
 #include "net/minecraft/world/level/block/Blocks.h"
 
-// name guessed
 MushroomIslandBiome::MushroomIslandBiome(EBiomeIDs id, BiomeProperties* properties) : Biome(id, properties) {
     m_biomeDecorator->m_treeCount = -100;
     m_biomeDecorator->m_flowerCount = -100;
     m_biomeDecorator->m_grassCount = -100;
     m_biomeDecorator->m_mushroomCount = 1;
     m_biomeDecorator->m_hugeMushroomCount = 1;
-    m_grass = LegacyBlockData(
+    m_grass = BlockPair(
         110, Blocks::MYCELIUM->convertBlockStateToLegacyData(Blocks::MYCELIUM->defaultBlockState()));
     m_hostileMobs.clear();
     m_passiveMobs.clear();
@@ -22,7 +21,6 @@ MushroomIslandBiome::MushroomIslandBiome(EBiomeIDs id, BiomeProperties* properti
     m_fieldF0.push_back(new MobSpawnerData(eMushroomCow, 8, 4, 8));
 }
 
-// name guessed
 int MushroomIslandBiome::getBaseClass() {
     return _MUSHROOM_ISLAND;
 }

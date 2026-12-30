@@ -1,6 +1,7 @@
 #pragma once
 
 #include "net/minecraft/world/level/storage/LevelSource.h"
+#include "types.h"
 
 class TextureAtlasSprite;
 class AABB;
@@ -10,31 +11,32 @@ public:
     BlockRenderer(LevelSource*, int, int, int, unsigned char*);
     ~BlockRenderer();
 
-    void setLightOverride(int);
+    void setLightOverride(int light);
     bool tesselateInWorld(const BlockState*, const BlockPos&, const BlockState*,
                           std::shared_ptr<BlockEntity>);
     void tesselateInWorldFixedTexture(const BlockState*, const BlockPos&, TextureAtlasSprite*);
     void clearLightOverride();
     bool hasLightOverride();
-    void setShape(const AABB*);
-    void renderFaceUp(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderFaceDown(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderNorth(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderSouth(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderEast(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderWest(const BlockState*, double, double, double, TextureAtlasSprite*);
-    void renderFaceUp(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                      float);
-    void renderFaceDown(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                        float);
-    void renderNorth(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                     float);
-    void renderSouth(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                     float);
-    void renderEast(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                    float);
-    void renderWest(const BlockState*, double, double, double, TextureAtlasSprite*, float, float, float,
-                    float);
+    void setShape(const AABB* shape);
+    void renderFaceUp(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite);
+    void renderFaceDown(const BlockState* blockState, double x, double y, double z,
+                        TextureAtlasSprite* sprite);
+    void renderNorth(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite);
+    void renderSouth(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite);
+    void renderEast(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite);
+    void renderWest(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite);
+    void renderFaceUp(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite,
+                      float u, float v, float u2, float v2);
+    void renderFaceDown(const BlockState* blockState, double x, double y, double z,
+                        TextureAtlasSprite* sprite, float u, float v, float u2, float v2);
+    void renderNorth(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite,
+                     float u, float v, float u2, float v2);
+    void renderSouth(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite,
+                     float u, float v, float u2, float v2);
+    void renderEast(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite,
+                    float u, float v, float u2, float v2);
+    void renderWest(const BlockState* blockState, double x, double y, double z, TextureAtlasSprite* sprite,
+                    float u, float v, float u2, float v2);
 
     TextureAtlasSprite* getTexture(const BlockState*, const Direction*);
     bool hasFixedTexture();
@@ -81,4 +83,4 @@ public:
     float m_colorBTl, m_colorBBl, m_colorBBr, m_colorBTr;
 };
 
-static_assert(sizeof(BlockRenderer) == 0x1B0, "BlockRenderer size");
+ASSERT_SIZEOF(BlockRenderer, 0x1B0)

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "net/minecraft/client/particle/ParticleType.h"
+class ParticleType;
 
 class ParticleTypes {
 public:

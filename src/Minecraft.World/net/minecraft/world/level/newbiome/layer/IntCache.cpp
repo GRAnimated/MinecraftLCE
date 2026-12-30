@@ -4,30 +4,25 @@
 
 unsigned int IntCache::sThreadStorageIndex = TlsAlloc();
 
-namespace {
-void freeArrays(std::vector<arrayWithLength<int>>& arrays) {
+static void freeArrays(std::vector<arrayWithLength<int>>& arrays) {
     for (const auto& array : arrays)
         delete[] array.m_data;
     arrays.clear();
 }
 
-IntCache::ThreadStorage* storage() {
-    auto* result = static_cast<IntCache::ThreadStorage*>(TlsGetValue(IntCache::sThreadStorageIndex));
-    return result;
+static IntCache::ThreadStorage* storage() {
+    return static_cast<IntCache::ThreadStorage*>(TlsGetValue(IntCache::sThreadStorageIndex));
 }
 
-void trimOne(std::vector<arrayWithLength<int>>& arrays) {
+static void trimOne(std::vector<arrayWithLength<int>>& arrays) {
     if (!arrays.empty()) {
         delete[] arrays.back().m_data;
         arrays.pop_back();
     }
 }
-}  // namespace
 
-// name guessed
 IntCache::ThreadStorage::ThreadStorage() = default;
 
-// name guessed
 // NON_MATCHING | score: 7924 (lower is better)
 IntCache::ThreadStorage::~ThreadStorage() {
     freeArrays(m_freeSmall);
@@ -44,7 +39,6 @@ void IntCache::CreateNewThreadStorage() {
     current->m_maxSize = 256;
 }
 
-// name guessed
 void IntCache::ReleaseThreadStorage() {
     auto* current = static_cast<ThreadStorage*>(TlsGetValue(sThreadStorageIndex));
     delete current;
@@ -56,7 +50,6 @@ arrayWithLength<int> IntCache::allocate(int size) {
     const bool small = size <= 256;
     if (!small && size > current->m_maxSize) {
         current->m_maxSize = size;
-        // Existing borrowers keep their views until releaseAll or Reset.
         current->m_retiredLarge.insert(current->m_retiredLarge.end(), current->m_freeLarge.begin(),
                                        current->m_freeLarge.end());
         current->m_retiredLarge.insert(current->m_retiredLarge.end(), current->m_activeLarge.begin(),
@@ -77,7 +70,6 @@ arrayWithLength<int> IntCache::allocate(int size) {
     return result;
 }
 
-// name guessed
 // NON_MATCHING | score: 4910 (lower is better)
 void IntCache::releaseAll() {
     ThreadStorage* current = storage();

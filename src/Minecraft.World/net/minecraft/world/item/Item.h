@@ -73,10 +73,10 @@ public:
     unsigned int getId();
     bool canBeDepleted();
     std::wstring getIconName();
-    Item* setIconName(const std::wstring&);
+    Item* setIconName(const std::wstring& iconName);
     void setMaxDamage(int);
     int getMaxDamage();
-    void setStackedByData(bool);
+    void setStackedByData(bool stackedByData);
     bool isStackedByData();
 
     static int VALIDgetId(Item*);
@@ -86,7 +86,7 @@ public:
     static void registerBlock(Block* block, Item*);
     static Item* byBlock(Block* block);
     static Item* byString(const std::wstring& string);
-    static void registerItem(int id, const std::wstring& name_id, Item* item);
+    static void registerItem(int id, const std::wstring& name, Item* item);
     static void registerItem(int id, const ResourceLocation& name_id, Item* item);
 
     virtual not_null_ptr<ItemInstance> getDefaultInstance();
@@ -152,16 +152,16 @@ public:
     virtual int GetOverrideCountColour();
     virtual TextureAtlasSprite* GetOverrideCountIcon(not_null_ptr<ItemInstance> itemInstance);
 
-    static unsigned int StoneBlockNameResolver(not_null_ptr<ItemInstance>);
-    static unsigned int StoneBlockDescResolver(not_null_ptr<ItemInstance>);
-    Item* setBaseItemTypeAndMaterial(int, int);
-    Item* setDescriptionId(int);
-    Item* setDescriptionId(int, int);
-    Item* setUseDescriptionId(int);
-    Item* setCraftingRemainingItem(Item*);
-    Item* setMaxStackSize(int);
+    static unsigned int StoneBlockNameResolver(not_null_ptr<ItemInstance> item);
+    static unsigned int StoneBlockDescResolver(not_null_ptr<ItemInstance> item);
+    Item* setBaseItemTypeAndMaterial(int type, int material);
+    Item* setDescriptionId(int name);
+    Item* setDescriptionId(int name, int description);
+    Item* setUseDescriptionId(int description);
+    Item* setCraftingRemainingItem(Item* item);
+    Item* setMaxStackSize(int size);
     Item* setHandEquipped();
-    Item* setFlag78(bool);
+    Item* setFlag78(bool value);
 
     static void staticCtor();
     static void staticInit();

@@ -5,6 +5,6 @@
 class BonusChestFeature : public Feature {
 public:
     BonusChestFeature();
-    bool place(Level*, Random&, const BlockPos&) override;
-    bool place(Level*, Random&, const BlockPos&, bool fixedPosition);
+    bool place(Level* level, Random& random, const BlockPos& pos) override;
+    bool place(Level* level, Random& random, const BlockPos& pos, bool fixedPosition);
 };

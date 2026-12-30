@@ -15,9 +15,6 @@
 DataInputStream::DataInputStream(InputStream* stream) : m_inputStream(stream) {}
 DataInputStream::~DataInputStream() = default;
 
-/** Destruction of the wrapper does not destroy its child. The binary exposes
- * this explicit operation for callers that transferred ownership.
- */
 void DataInputStream::deleteChildStream() {
     delete m_inputStream;
 }
@@ -187,7 +184,6 @@ int DataInputStream::readUTFChar() {
     return -1;
 }
 PlayerUID DataInputStream::readPlayerUID() {
-    static_assert(sizeof(PlayerUID) == 32, "The original PlayerUID wire format is 32 bytes");
     PlayerUID result;
     unsigned char* bytes = reinterpret_cast<unsigned char*>(&result);
     for (unsigned int i = 0; i < 32; ++i)

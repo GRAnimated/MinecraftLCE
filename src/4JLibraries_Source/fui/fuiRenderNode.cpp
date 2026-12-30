@@ -6,15 +6,15 @@
 #include "fui/node/FJ_FuiNodeStage.h"
 #include <cmath>
 
-fuiMatrix fuiRenderNode::GLOBAL_MATRIX = {1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f};
-// Original 0x71010ed6a8: additive zero followed by multiplicative identity.
+fuiMatrix fuiRenderNode::GLOBAL_MATRIX = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f};
 fuiRenderNodeColor fuiRenderNode::DEFAULT_COLORS[2] = {{0.0f, 0.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}};
 
+// NON_MATCHING | score: 405 (lower is better)
 fuiRenderNode::fuiRenderNode(fuiRenderNode* stage, fuiRenderNode* timeline, fuiObject* fuiObject,
                              unsigned int a5, eFuiObjectType fuiObjectType, unsigned char a7, fuiRGBA* color,
                              unsigned char a9, bool a10, fuiFile* fuiFile) {
     this->m_stage = stage;
-    this->m_timeline = (fuiRenderNodeTimeline*)timeline;
+    this->m_timeline = static_cast<fuiRenderNodeTimeline*>(timeline);
     this->m_fuiObject = fuiObject;
     this->m_fuiObjectType = fuiObjectType;
     this->m_dword10 = a5;
@@ -29,9 +29,6 @@ fuiRenderNode::fuiRenderNode(fuiRenderNode* stage, fuiRenderNode* timeline, fuiO
 
     if (color) {
         this->m_color = color->m_color;
-#ifdef MATCHING_HACK
-        asm("");
-#endif
     } else {
         this->m_color = 0;
     }
@@ -41,7 +38,7 @@ fuiRenderNode::fuiRenderNode(fuiRenderNode* stage, fuiRenderNode* timeline, fuiO
     if (a10)
         this->m_flags = 0x14B;
 
-    this->m_path[0] = '\0';  // null termination, I don't like that
+    this->m_path[0] = '\0';
     this->m_fuiNodeStage = nullptr;
     this->m_byteD = a7 & 0xF0;
     this->m_dword14 = 0;
@@ -205,7 +202,6 @@ FJ_FuiNode* fuiRenderNode::Create(fuiRenderNode* node) {
     return new FJ_FuiNode(node);
 }
 
-// 0x710048a3dc: the wrapper belongs to the render node.
 fuiRenderNode::~fuiRenderNode() {
     delete m_fuiNodeStage;
     m_fuiNodeStage = nullptr;

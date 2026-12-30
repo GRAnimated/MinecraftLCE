@@ -10,15 +10,15 @@ public:
     public:
         // name guessed
         MesaDecorator() = default;
-        void decorateOres(Level*, Random&) override;
+        void decorateOres(Level* level, Random& random) override;
     };
 
-    static LegacyBlockData COARSE_DIRT;
-    static LegacyBlockData GRASS;
-    static LegacyBlockData HARDENED_CLAY;
-    static LegacyBlockData STAINED_HARDENED_CLAY;
-    static LegacyBlockData ORANGE_CLAY;
-    static LegacyBlockData RED_SAND;
+    static BlockPair COARSE_DIRT;
+    static BlockPair GRASS;
+    static BlockPair HARDENED_CLAY;
+    static BlockPair STAINED_HARDENED_CLAY;
+    static BlockPair ORANGE_CLAY;
+    static BlockPair RED_SAND;
     static void staticCtor();
 
     MesaBiome(EBiomeIDs id, bool bryce, bool forest, BiomeProperties* properties);
@@ -27,12 +27,13 @@ public:
     Feature* getTreeFeature(Random&) override;
     unsigned int getGrassColor(const BlockPos*) override;
     unsigned int getFoliageColor(const BlockPos*) override;
-    void buildSurfaceAt(Level*, Random&, ChunkPrimer*, int, int, double) override;
+    void buildSurfaceAt(Level* level, Random& random, ChunkPrimer* primer, int x, int z,
+                        double noise) override;
 
     void generateBands(long long seed);
-    LegacyBlockData getBand(int x, int y, int z);
+    BlockPair getBand(int x, int y, int z);
 
-    LegacyBlockData* m_clayBands;
+    BlockPair* m_clayBands;
     long long m_seed;
     PerlinSimplexNoise* m_pillarNoise;
     PerlinSimplexNoise* m_pillarRoofNoise;

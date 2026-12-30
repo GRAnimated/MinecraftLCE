@@ -1,5 +1,7 @@
 #pragma once
 
+#include "types.h"
+
 #include "net/minecraft/world/level/biome/Biome.h"
 #include "net/minecraft/world/level/block/state/properties/AbstractProperty.h"
 #include "net/minecraft/world/level/levelgen/feature/Feature.h"
@@ -8,24 +10,24 @@ class Block;
 
 class OreFeature : public Feature {
 public:
-    OreFeature(const BlockState* state, int unk);
-    OreFeature(const BlockState* state, int size, const Predicate<const Biome::LegacyBlockData&>* predicate);
+    OreFeature(const BlockState* state, int size);
+    OreFeature(const BlockState* state, int size, const Predicate<const Biome::BlockPair&>* predicate);
 
-    class NaturalStonePredicate : public Predicate<const Biome::LegacyBlockData&> {
+    class NaturalStonePredicate : public Predicate<const Biome::BlockPair&> {
     public:
-        bool apply(const Biome::LegacyBlockData&) const override;
+        bool apply(const Biome::BlockPair& block) const override;
         ~NaturalStonePredicate() override;
     };
 
     using Feature::init;
-    void init(const BlockState*, int, const Predicate<const Biome::LegacyBlockData&>*);
+    void init(const BlockState* state, int size, const Predicate<const Biome::BlockPair&>* predicate);
 
     bool place(Level* level, Random& random, const BlockPos& pos) override;
 
 private:
-    Biome::LegacyBlockData m_ore;
+    Biome::BlockPair m_ore;
     int m_size;
-    const Predicate<const Biome::LegacyBlockData&>* m_predicate;
+    const Predicate<const Biome::BlockPair&>* m_predicate;
 };
 
-static_assert(sizeof(OreFeature) == 0x20, "OreFeature layout must match the Switch object");
+ASSERT_SIZEOF(OreFeature, 0x20)

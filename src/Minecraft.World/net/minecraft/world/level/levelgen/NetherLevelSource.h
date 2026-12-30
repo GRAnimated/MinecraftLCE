@@ -17,20 +17,22 @@ public:
     static const std::wstring FORTRESS_NAME;
     static const FjNetherrackBlockPred NETHERRACK_PREDICATE;
 
-    NetherLevelSource(Level*, bool generateStructures, long long seed);
+    NetherLevelSource(Level* level, bool generateStructures, long long seed);
     ~NetherLevelSource() override;
-    LevelChunk* createChunk(int, int) override;
-    void postProcess(int, int) override;
+    LevelChunk* createChunk(int x, int z) override;
+    void postProcess(int x, int z) override;
     bool postProcessLoadedChunk(LevelChunk*, int, int) override;
-    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory*, const BlockPos&) override;
-    BlockPos* findNearestMapFeature(Level*, const std::wstring&, const BlockPos&, bool) override;
-    void recreateLogicStructuresForChunk(LevelChunk*, int, int) override;
-    bool isPosInFeature(Level*, const std::wstring&, const BlockPos&) override;
-    void lightChunk(LevelChunk*) override;
-    virtual arrayWithLength<double> getHeights(arrayWithLength<double>, int, int, int, int, int, int);
+    std::vector<Biome::MobSpawnerData*>* getMobsAt(MobCategory* category, const BlockPos& pos) override;
+    BlockPos* findNearestMapFeature(Level* level, const std::wstring& name, const BlockPos& pos,
+                                    bool unexplored) override;
+    void recreateLogicStructuresForChunk(LevelChunk*, int x, int z) override;
+    bool isPosInFeature(Level*, const std::wstring& name, const BlockPos& pos) override;
+    void lightChunk(LevelChunk* chunk) override;
+    virtual arrayWithLength<double> getHeights(arrayWithLength<double> output, int x, int y, int z, int sizeX,
+                                               int sizeY, int sizeZ);
 
-    void prepareHeights(int, int, ChunkPrimer*);
-    void buildSurfaces(int, int, ChunkPrimer*);
+    void prepareHeights(int chunkX, int chunkZ, ChunkPrimer* primer);
+    void buildSurfaces(int chunkX, int chunkZ, ChunkPrimer* primer);
 
     Level* m_level;
     bool m_generateStructures;

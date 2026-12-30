@@ -20,7 +20,7 @@ public:
     virtual int getNutrition(const not_null_ptr<ItemInstance>&);
     virtual float getSaturationModifier(const not_null_ptr<ItemInstance>&);
     virtual bool isMeat();
-    virtual FoodItem* setEffect(MobEffectInstance*, float probability);
+    virtual FoodItem* setEffect(MobEffectInstance* effect, float probability);
     virtual FoodItem* setAlwaysEat();
 
     void initEffects();

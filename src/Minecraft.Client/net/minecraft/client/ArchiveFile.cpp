@@ -3,17 +3,15 @@
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/FileInputStream.h"
+#include "net/minecraft/client/CMinecraftApp.h"
 #include "net/minecraft/client/Compression.h"
 #include <cstring>
 
-[[noreturn]] void archiveLoadError(void*, const wchar_t*,
-                                   ...) asm("_ZN20CConsoleMinecraftApp14FatalLoadErrorEPKwz");
-
-// NON_MATCHING | score: 1440 (lower is better)
+// NON_MATCHING | score: 2185 (lower is better)
 ArchiveFile::ArchiveFile(File file) : File(), m_data(nullptr), m_inMemory(false) {
     File::operator=(file);
     if (!file.exists())
-        archiveLoadError(nullptr, L"Unable to open archive %ls", file.getPath().c_str());
+        CConsoleMinecraftApp::sInstance.FatalLoadError(L"Unable to open archive %ls", file.getPath().c_str());
     FileInputStream fileInput(file);
     arrayWithLength<unsigned char> bytes(static_cast<unsigned int>(file.length()), true);
     fileInput.read(bytes, 0, static_cast<unsigned int>(file.length()));
@@ -53,11 +51,12 @@ bool ArchiveFile::hasFile(const std::wstring& name) {
     return m_entries.find(name) != m_entries.end();
 }
 
-// NON_MATCHING | score: 9920 (lower is better)
+// NON_MATCHING | score: 13477 (lower is better)
 arrayWithLength<unsigned char> ArchiveFile::getFile(const std::wstring& name) {
     const auto found = m_entries.find(name);
     if (found == m_entries.end()) {
-        archiveLoadError(nullptr, L"Missing %ls in archive %ls", name.c_str(), getPath().c_str());
+        CConsoleMinecraftApp::sInstance.FatalLoadError(L"Missing %ls in archive %ls", name.c_str(),
+                                                       getPath().c_str());
     }
     const ArchiveEntry* entry = found->second;
     arrayWithLength<unsigned char> bytes;
@@ -69,12 +68,13 @@ arrayWithLength<unsigned char> ArchiveFile::getFile(const std::wstring& name) {
         auto* file
             = CreateFileA(wstringtofilename(getPath(), filename), 0x80000000, 0, nullptr, 3, 0x80, nullptr);
         if (file == reinterpret_cast<nn::fs::FileHandle*>(-1))
-            archiveLoadError(file, L"Unable to reopen archive %ls", getPath().c_str());
+            CConsoleMinecraftApp::sInstance.FatalLoadError(L"Unable to reopen archive %ls",
+                                                           getPath().c_str());
         SetFilePointer(file, entry->offset, nullptr, 0);
         bytes = arrayWithLength<unsigned char>(new unsigned char[entry->length], entry->length);
         unsigned int count = 0;
         if (!ReadFile(file, bytes.m_data, bytes.m_length, &count, nullptr))
-            archiveLoadError(nullptr, L"Unable to read %ls from archive", name.c_str());
+            CConsoleMinecraftApp::sInstance.FatalLoadError(L"Unable to read %ls from archive", name.c_str());
         CloseHandle(file);
     }
     if (entry->compressed && bytes.m_data) {

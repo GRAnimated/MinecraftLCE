@@ -8,8 +8,8 @@ public:
     ~BlockItem() override;
 
     Block* getBlock();
-    BlockItem* setDescriptionId(unsigned int);
-    unsigned int getDescriptionId(int) override;
+    BlockItem* setDescriptionId(unsigned int name);
+    unsigned int getDescriptionId(int data) override;
     unsigned int getDescriptionId(not_null_ptr<ItemInstance>) override;
     unsigned int getUseDescriptionId() override;
     unsigned int getUseDescriptionId(not_null_ptr<ItemInstance>) override;

@@ -21,19 +21,15 @@ SoundType::SoundType(float volume, float pitch, const SoundEvent* dig, const Sou
     : m_volume(volume), m_pitch(pitch), m_digSound(dig), m_stepSound(step), m_placeSound(place),
       m_hitSound(hit), m_fallSound(fall) {}
 
-// name guessed
 const SoundEvent* SoundType::getBreakSound() {
     return m_digSound;
 }
-// name guessed
 const SoundEvent* SoundType::getStepSound() {
     return m_stepSound;
 }
-// name guessed
 const SoundEvent* SoundType::getHitSound() {
     return m_hitSound;
 }
-// name guessed
 const SoundEvent* SoundType::getFallSound() {
     return m_fallSound;
 }

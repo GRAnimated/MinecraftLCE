@@ -7,7 +7,7 @@ public:
     static void staticCtor();
 
     double getMaxSpeed() override;
-    void moveAlongTrack(const BlockPos&, const BlockState*) override;
+    void moveAlongTrack(const BlockPos& pos, const BlockState* state) override;
     void applyNaturalSlowdown() override;
 
     int m_fuel;

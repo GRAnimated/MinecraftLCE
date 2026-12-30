@@ -6,5 +6,5 @@ class IceSpikeFeature : public Feature {
 public:
     // name guessed
     IceSpikeFeature() = default;
-    bool place(Level*, Random&, const BlockPos&) override;
+    bool place(Level* level, Random& random, const BlockPos& origin) override;
 };

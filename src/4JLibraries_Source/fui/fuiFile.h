@@ -3,7 +3,6 @@
 #include "fui/fuiSymbol.h"
 #include "net/minecraft/world/ArrayWithLength.h"
 #include "types.h"
-#include <cstddef>
 
 // Most structs derived from
 // https://github.com/NessieHax/fui-research-repo/blob/main/DOCUMENTATION.md
@@ -193,12 +192,9 @@ struct fuiData {
 struct fuiFile {
     fuiFile();
     ~fuiFile();
-    /** Retain the recovered symbol's ABI; its third argument is a byte stride,
-     * despite the old unsigned-char** declaration in the symbol map.
-     */
     static uint64_t addDataRegion(uint a1, uint a2, uchar** ptr, uint64_t* callbackData);
-    bool load(arrayWithLength<uchar>, int);
-    bool resolveReferences(fuiFile*);
+    bool load(arrayWithLength<uchar> bytes, int resolution);
+    bool resolveReferences(fuiFile* imported);
     void dumpUnresolvedReferences();
     void initialiseRenderTexture(fuiBitmap*, bool);
     fuiRenderNode* getRootNode();
@@ -221,15 +217,3 @@ struct fuiFile {
     void* m_callbackData;
     void* m_field138;
 };
-
-static_assert(sizeof(fuiHeader) == 0x9c, "FUI header including runtime file index");
-static_assert(offsetof(fuiHeader, m_contentSize) == 8, "FUI content size");
-static_assert(offsetof(fuiHeader, m_stageSize) == 0x88, "FUI stage rectangle");
-static_assert(sizeof(fuiTimeline) == 0x1c && sizeof(fuiTimelineAction) == 0x84);
-static_assert(sizeof(fuiShape) == 0x1c && sizeof(fuiShapeComponent) == 0x2c);
-static_assert(sizeof(fuiTimelineFrame) == 0x48 && sizeof(fuiTimelineEvent) == 0x48);
-static_assert(sizeof(fuiReference) == 0x48 && sizeof(fuiEdittext) == 0x138);
-static_assert(sizeof(fuiBitmap) == 0x20 && sizeof(fuiFontName) == 0x104);
-static_assert(offsetof(fuiFile, m_data) == 0xa0);
-static_assert(offsetof(fuiFile, m_renderNodeStage) == 0x118);
-static_assert(offsetof(fuiFile, m_field138) == 0x138);

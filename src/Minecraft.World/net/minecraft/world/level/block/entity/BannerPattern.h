@@ -8,7 +8,7 @@ class ItemInstance;
 class BannerPattern {
 public:
     struct PatternGrid {
-        explicit PatternGrid(std::wstring*);
+        explicit PatternGrid(std::wstring* rows);
         std::wstring* data;
         unsigned int length;
     };
@@ -55,11 +55,12 @@ public:
     static BannerPattern* TRIANGLES_BOTTOM;
     static BannerPattern* TRIANGLES_TOP;
 
-    BannerPattern(int, const std::wstring&, const unsigned char*, int);
-    BannerPattern(int, const std::wstring&, ItemInstance*, const unsigned char*, int);
-    BannerPattern(int, const std::wstring&, const std::wstring&, const std::wstring&, const std::wstring&,
-                  const unsigned char*, int);
-    void init(int, const std::wstring&, const unsigned char*, int);
+    BannerPattern(int id, const std::wstring& name, const unsigned char* key, int description);
+    BannerPattern(int id, const std::wstring& name, ItemInstance* item, const unsigned char* key,
+                  int description);
+    BannerPattern(int id, const std::wstring& name, const std::wstring& first, const std::wstring& second,
+                  const std::wstring& third, const unsigned char* key, int description);
+    void init(int id, const std::wstring& name, const unsigned char* key, int description);
     PatternGrid getPatternGrid();
     bool hasPattern();
     bool hasItem();

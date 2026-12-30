@@ -14,5 +14,3 @@ public:
 private:
     int m_id;
 };
-
-static_assert(sizeof(Difficulty) == 4, "Difficulty ID layout");

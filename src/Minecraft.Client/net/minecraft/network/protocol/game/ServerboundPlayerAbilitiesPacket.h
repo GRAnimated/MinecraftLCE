@@ -1,6 +1,7 @@
 #pragma once
 
 #include "net/minecraft/network/protocol/Packet.h"
+#include "types.h"
 
 class Abilities;
 
@@ -11,19 +12,19 @@ public:
     static std::shared_ptr<Packet> create();
 
     ServerboundPlayerAbilitiesPacket();
-    explicit ServerboundPlayerAbilitiesPacket(Abilities*);
+    explicit ServerboundPlayerAbilitiesPacket(Abilities* abilities);
 
     EPacketType getPacketId() override;
     void read(DataInputStream* input) override;
     void write(DataOutputStream* output) override;
     void handle(PacketListener* listener) override;
 
-    void setInvulnerable(bool);
-    void setFlying(bool);
-    void setCanFly(bool);
-    void setInstabuild(bool);
-    void setFlyingSpeed(float);
-    void setWalkingSpeed(float);
+    void setInvulnerable(bool value);
+    void setFlying(bool value);
+    void setCanFly(bool value);
+    void setInstabuild(bool value);
+    void setFlyingSpeed(float value);
+    void setWalkingSpeed(float value);
     bool isInvulnerable();
     bool isFlying();
     bool canFly();
@@ -37,4 +38,4 @@ public:
     float m_walkingSpeed;
 };
 
-static_assert(sizeof(ServerboundPlayerAbilitiesPacket) == 0x38, "Serverbound abilities Switch layout");
+ASSERT_SIZEOF(ServerboundPlayerAbilitiesPacket, 0x38)

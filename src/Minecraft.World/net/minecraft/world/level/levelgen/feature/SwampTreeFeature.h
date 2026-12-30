@@ -8,8 +8,8 @@ public:
     static const BlockState* LEAVES;
     SwampTreeFeature();
     static void staticCtor();
-    bool place(Level*, Random&, const BlockPos&) override;
-    void addVine(Level*, const BlockPos&, const BooleanProperty*);
+    bool place(Level* level, Random& random, const BlockPos& input) override;
+    void addVine(Level* level, const BlockPos& pos, const BooleanProperty* property);
 };
 
 ASSERT_SIZEOF(SwampTreeFeature, 0x28)
