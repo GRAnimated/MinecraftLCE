@@ -41,6 +41,7 @@ public:
     const T& operator[](unsigned int i) const { return m_data[i]; }
     T& get(unsigned int i) { return m_data[i]; }
 
+    // name guessed
     void resize(unsigned int newSize) {
         if (m_length == newSize) {
             return;
