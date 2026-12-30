@@ -19,6 +19,7 @@ public:
         this->m_length = length;
     }
     template <std::size_t N>
+    // name guessed
     arrayWithLength(T (&initialData)[N]) {
         this->m_data = initialData;
         this->m_length = N;
@@ -34,7 +35,9 @@ public:
         this->m_length = size;
     }
 
+    // name guessed
     T& operator[](unsigned int i) { return m_data[i]; }
+    // name guessed
     const T& operator[](unsigned int i) const { return m_data[i]; }
     T& get(unsigned int i) { return m_data[i]; }
 
